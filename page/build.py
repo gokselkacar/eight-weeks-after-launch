@@ -1,8 +1,7 @@
 """Put the real results into the page.
 
     python3 page/build.py                  writes page/index.html
-    python3 page/build.py --site FOLDER    also writes FOLDER/index.html for the portfolio
-                                           site, where "All projects" links to ../
+    python3 page/build.py --site FOLDER    also writes FOLDER/index.html for the portfolio site
 
 Reads results/*.json, the answer key and the frozen database, and fills source.html.
 """
@@ -23,7 +22,7 @@ sys.path.insert(0, str(ROOT / "checks"))
 from alert_rules import SETTINGS_TRIED
 from score import load_truth
 
-PORTFOLIO = "https://gokselkacar.github.io/how-i-work/"
+PORTFOLIO = "https://gokselkacar.github.io/"
 
 # The page uses plainer names than the result files. Order: best result first.
 ALARMS = {
@@ -398,7 +397,7 @@ def main():
     options.add_argument("--site", type=Path, metavar="FOLDER", help="also write the portfolio site copy here")
     site = options.parse_args().site
     parts, source = page_parts(), (PAGE / "source.html").read_text()
-    for folder, link in [(PAGE, PORTFOLIO)] + ([(site, "../")] if site else []):
+    for folder, link in [(PAGE, PORTFOLIO)] + ([(site, PORTFOLIO)] if site else []):
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(fill(source, parts, link))
         print(f"Wrote {folder / 'index.html'}")
