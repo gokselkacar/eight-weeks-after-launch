@@ -47,6 +47,7 @@ def shop(tickets, corrections=()):
 def results(con):
     run_baseline.prepare(con)
     rows = con.execute("SELECT ticket_id, result FROM compared").fetchall()
+    con.close()
     assert len(rows) == len(dict(rows)), "an answer was compared with two policy versions"
     return dict(rows)
 
@@ -87,6 +88,7 @@ class PolicyInForce(unittest.TestCase):
 class CountingInSql(unittest.TestCase):
     def daily(self, tickets, corrections):
         con = shop(tickets, corrections)
+        self.addCleanup(con.close)
         run_baseline.prepare(con)
         return con, {d["day"]: d for d in run_baseline.rows(con, "SELECT * FROM daily")}
 
@@ -165,7 +167,9 @@ class AlertRules(unittest.TestCase):
         tables["decisions"] = [d for d in tables["decisions"] if d[0] in keep]
         tables["corrections"] = [c for c in tables["corrections"] if c[1] <= cut]
         generate.fill(con, tables)
-        self.assertEqual(run_baseline.run(con)["daily"], full["daily"][:36])
+        daily = run_baseline.run(con)["daily"]
+        con.close()
+        self.assertEqual(daily, full["daily"][:36])
 
 
 class Scoring(unittest.TestCase):
@@ -261,6 +265,7 @@ class FrozenFiles(unittest.TestCase):
 
     def test_database_matches_the_csv_files(self):
         con = sqlite3.connect(f"file:{ROOT / 'data/frozen/shop.db'}?mode=ro", uri=True)
+        self.addCleanup(con.close)
         for name in generate.COLUMNS:
             with open(ROOT / f"data/frozen/{name}.csv") as f:
                 rows = list(csv.reader(f))[1:]
