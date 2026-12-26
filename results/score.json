@@ -1,0 +1,130 @@
+{
+ "made_by": "scoring/score.py",
+ "events": {
+  "holiday_days": [
+   15,
+   21
+  ],
+  "change_day": 29,
+  "fix_day": 43,
+  "last_day": 56,
+  "dates": {
+   "start": "2026-09-28",
+   "change": "2026-10-26",
+   "fix": "2026-11-09"
+  }
+ },
+ "rules": {
+  "count": {
+   "name": "Fixed number",
+   "says": "Staff rewrite 6 answers in one day",
+   "noticed_on_day": 31,
+   "already_on_at_change": false,
+   "days_to_notice": 3,
+   "affected_by_then": 2,
+   "false_alarms_before": 2,
+   "false_alarms_after": 2,
+   "false_alarms": 4,
+   "holiday_alarm": true,
+   "behind_the_alarm": [
+    1,
+    7
+   ]
+  },
+  "rate": {
+   "name": "Fixed share",
+   "says": "Staff rewrite 10% of answers over seven days",
+   "noticed_on_day": 37,
+   "already_on_at_change": false,
+   "days_to_notice": 9,
+   "affected_by_then": 15,
+   "false_alarms_before": 0,
+   "false_alarms_after": 1,
+   "false_alarms": 1,
+   "holiday_alarm": false,
+   "behind_the_alarm": [
+    8,
+    27
+   ]
+  },
+  "variation": {
+   "name": "Normal variation",
+   "says": "The seven-day share of rewrites is 3 standard errors above the first two weeks",
+   "noticed_on_day": 38,
+   "already_on_at_change": false,
+   "days_to_notice": 10,
+   "affected_by_then": 17,
+   "false_alarms_before": 0,
+   "false_alarms_after": 1,
+   "false_alarms": 1,
+   "holiday_alarm": false,
+   "behind_the_alarm": [
+    8,
+    30
+   ]
+  },
+  "returns": {
+   "name": "Return rewrites",
+   "says": "Staff rewrite 12% of return answers over seven days",
+   "noticed_on_day": 29,
+   "already_on_at_change": false,
+   "days_to_notice": 1,
+   "affected_by_then": 0,
+   "false_alarms_before": 2,
+   "false_alarms_after": 0,
+   "false_alarms": 2,
+   "holiday_alarm": true,
+   "behind_the_alarm": [
+    0,
+    9
+   ]
+  },
+  "policy": {
+   "name": "Policy check",
+   "says": "3 answers in one day contradict the policy for that order",
+   "noticed_on_day": 31,
+   "already_on_at_change": false,
+   "days_to_notice": 3,
+   "affected_by_then": 2,
+   "false_alarms_before": 2,
+   "false_alarms_after": 0,
+   "false_alarms": 2,
+   "holiday_alarm": true,
+   "behind_the_alarm": [
+    2,
+    3
+   ]
+  }
+ },
+ "customers": {
+  "promised_the_old_window": 31,
+  "corrected_by_staff": 19,
+  "never_corrected": 12,
+  "disputed_and_old_rule": 1,
+  "old_rule_but_right_for_that_date": 2,
+  "too_short_promises": 4
+ },
+ "reading": {
+  "promise_answers": 819,
+  "wrong_promises": 47,
+  "wrong_promises_flagged": 43,
+  "wrong_promises_not_read": 4,
+  "wrong_promises_passed_as_fine": 0,
+  "old_rule_promises": 31,
+  "old_rule_flagged": 28,
+  "right_answers_flagged": 8,
+  "disputed_answers": 25,
+  "disputed_flagged": 7,
+  "answers_not_read": 149
+ },
+ "old_rule_promises_by_week": [
+  0,
+  0,
+  0,
+  0,
+  9,
+  22,
+  0,
+  0
+ ]
+}

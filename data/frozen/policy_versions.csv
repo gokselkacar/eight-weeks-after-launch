@@ -1,0 +1,4 @@
+policy_id,topic,window_days,orders_from,orders_to,published_on,note
+RET-1,return,30,2026-01-05,2026-10-25,2026-01-05,Change of mind. Count from the order date.
+RET-2,return,14,2026-10-26,,2026-10-26,Change of mind. Orders placed from 26 October. Earlier orders keep 30 days.
+FLT-1,faulty,60,2026-01-05,,2026-01-05,Broken or faulty on arrival. Not affected by the October change.

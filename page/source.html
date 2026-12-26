@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src [style-hashes]; script-src [script-hashes]; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Eight weeks after launch | Testing alarms for a support assistant</title>
+<meta name="description" content="A fictional shop cut the time for returns from 30 days to 14 for new orders. Its assistant still promised 30 days. I tested five ways to warn staff about wrong answers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ffc91f'/%3E%3Cpath d='M3 3v10M6 3v10M8 3v10M12 3v10' stroke='%23111' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://gokselkacar.github.io/how-i-work/eight-weeks-after-launch/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Goksel Kacaroglu">
+<meta property="og:title" content="Eight weeks after launch">
+<meta property="og:description" content="A fictional shop cut the time for returns from 30 days to 14 for new orders. Its assistant still promised 30 days. I tested five ways to warn staff about wrong answers.">
+<meta property="og:url" content="https://gokselkacar.github.io/how-i-work/eight-weeks-after-launch/">
+<meta property="og:image" content="https://gokselkacar.github.io/how-i-work/images/share-after-launch.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A yellow return label. The assistant said 27 Nov, crossed out. The shop's new policy said 11 Nov.">
+<style>
+:root{--tape:#ffc91f;--ink:#121212;--grey:#575757;--red:#bd1220;
+--cond:"DIN Condensed","Avenir Next Condensed",Bahnschrift,"Roboto Condensed","Arial Narrow",sans-serif;--body:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tape);color:var(--ink);font:17px/1.5 var(--body)}
+.wrap{max-width:1300px;margin:0 auto;padding-inline:40px}
+h1,h2,h3{font-family:var(--cond);font-weight:700;margin:0;line-height:1;text-wrap:balance}
+h1{font-size:clamp(2.1rem,3.6vw,3.1rem)}
+h2{font-size:clamp(2.2rem,4vw,3.4rem)}
+h3{font-size:1.7rem}
+p{margin:0;max-width:60ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 24px;padding-block:8px}
+.top b{font:700 1.5rem/1.2 var(--cond)}
+.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+/* label */
+.hero{min-height:min(calc(100svh - 62px),900px);display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5.4svh,52px);padding-block:4px 60px}
+.label{background:#fff;border:3px solid var(--ink);border-radius:14px;transform-origin:39px 33px}
+.lt{display:flex;align-items:center;gap:20px;padding:14px 26px 12px 24px;border-bottom:3px solid var(--ink);font:700 1.7rem/1 var(--cond)}
+.lt::before{content:"";width:30px;height:30px;border:3px solid var(--ink);border-radius:50%;background:var(--tape);margin-top:-3px}
+.small{font-size:15px}
+.dates{display:grid;grid-template-columns:1fr 1fr}
+.dates>div{padding:20px 26px 10px;font-size:17px}
+.dates>div+div{border-left:3px solid var(--ink)}
+.big{font:700 clamp(3.6rem,17vw,15.6rem)/.92 var(--cond);white-space:nowrap;display:block;margin:24px 0 -.1em;letter-spacing:-.01em}
+.no{color:var(--red)}
+.no s{position:relative;text-decoration:none}
+.no s::after{content:"";position:absolute;left:-.03em;right:-.03em;top:.325em;border-top:.075em solid var(--ink);transform-origin:0 50%}
+.next{display:flex;justify-content:space-between;align-items:center;gap:22px 48px}
+.next p{font-size:19px;margin-top:8px;max-width:none}.next .small{font-size:16px}
+.btn{display:inline-flex;align-items:center;flex:none;min-height:52px;padding:4px 22px 0;background:var(--ink);color:#fff;font:700 1.4rem/1 var(--cond);text-decoration:none}
+.go{margin:-4px 0 0 14px}
+/* alarm */
+.intro{margin-bottom:30px!important;max-width:66ch}
+.panel{display:grid;grid-template-columns:330px minmax(0,1fr);gap:52px;align-items:start}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lab{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.pick{display:block;position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick{min-width:0}.pick span{overflow-wrap:anywhere;display:flex;align-items:center;height:calc(100% + 3px);font:700 1.55rem/1 var(--cond);padding:15px 16px 10px;border:3px solid var(--ink);margin-top:-3px}
+.pick input:hover+span{background:#fff1bd}
+.pick input:checked+span{background:var(--ink);color:#fff}
+.pick input:focus+span{outline:3px solid var(--ink);outline-offset:3px;position:relative;z-index:1}
+.dial{margin-top:28px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:22px;border:3px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#fff 2px 9px)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:44px;margin-top:-14px;background:var(--tape);border:3px solid var(--ink)}
+input[type=range]::-moz-range-track{height:16px;border:3px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#fff 2px 9px)}
+input[type=range]::-moz-range-thumb{width:20px;height:38px;border-radius:0;background:var(--tape);border:3px solid var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:15px}
+.now{margin-top:14px;min-height:7.5em}
+.out{font:700 clamp(1.7rem,2.7vw,2.4rem)/1.12 var(--cond);max-width:48ch;min-height:2.3em}
+.out em{font-style:normal;background:var(--tape);padding:.08em .16em 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.out+p{margin-top:12px;max-width:72ch;min-height:6em}
+.zones{position:relative;height:24px;margin-top:22px;font-size:15px;line-height:20px}
+.zones>span{position:absolute;white-space:nowrap}
+#code{display:block;width:100%;height:330px}
+.weeks{display:grid;grid-template-columns:repeat(8,1fr);font-size:15px;padding-top:5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 24px;list-style:none;margin:14px 0 0;padding:0;font-size:15px}
+.legend li{display:flex;align-items:center;gap:9px}
+.legend i{width:7px;height:20px;background:var(--ink)}
+.legend .f{background:var(--red)}.legend .o{height:20px;width:9px;background:#fff;border:3px solid var(--red)}.legend .m{width:26px;background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,var(--tape) 1.5px 6px)}
+/* story */
+section{scroll-margin-top:12px}
+.part{padding-block:56px}
+.white{background:#fff}
+.lead{font-size:19px;margin-top:14px;max-width:62ch}
+.lead+.lead{margin-top:14px}.flat{margin-top:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:start}
+.slip{background:#fff;border:3px solid var(--ink);border-radius:10px}
+.slip p{margin:0;padding:14px 20px;font-size:18px}
+.slip p+p{border-top:3px solid var(--ink)}
+.slip span{display:block;font-size:15px;color:var(--grey)}
+.slip .end{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.stamp{font:700 1.5rem/1 var(--cond)!important;color:var(--red)!important;border:3px solid var(--red);padding:9px 12px 5px}
+.quote{font-size:15px;margin-top:10px}
+.kinds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:28px 40px;margin-top:28px}
+.in .kinds h3{margin:0 0 14px}
+.kinds ul{list-style:none;margin:0;padding:0;border:3px solid var(--ink);display:grid;background:var(--ink);gap:3px}
+.kinds .four{grid-template-columns:1fr 1fr}
+.kinds li{background:#fff;padding:16px 18px 14px}
+.kinds b{display:block;font:700 1.55rem/1.05 var(--cond);margin-bottom:6px}
+.kinds span{font-size:16px}
+/* what happened, drawn */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.3fr);list-style:none;margin:30px 0 44px;padding:0;background:#fff;border:3px solid var(--ink);border-radius:14px}
+.story>li{padding:20px 24px 22px;display:flex;flex-direction:column}
+.story>li+li{border-left:3px solid var(--ink)}
+.story h3{font-size:1.5rem}
+.story p{font-size:16px;line-height:1.4}
+.pic{flex:1;display:flex;align-items:center;min-height:128px;font:700 2.9rem/1 var(--cond);white-space:nowrap}
+.sign{display:grid;gap:5px;background:var(--tape);border:3px solid var(--ink);border-radius:8px;padding:11px 20px 5px}
+.sign s{font-size:1.7rem;text-decoration-thickness:3px;text-decoration-color:var(--red)}
+.bubble{position:relative;border:3px solid var(--ink);border-radius:12px;padding:15px 20px 8px;color:var(--red)}
+.bubble::after{content:"";position:absolute;left:22px;bottom:-13px;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:skewY(45deg)}
+.count-days{flex:1;display:grid;grid-template-columns:14fr 16fr;margin-top:18px;align-content:center}
+.count-days b{font:700 1.6rem/1.1 var(--cond);padding:0 6px 6px 0}
+.count-days .over{color:var(--red)}
+.cells{height:50px;border:3px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 2px),var(--ink) calc(100%/var(--n) - 2px) calc(100%/var(--n)))}
+.cells.bad{border-left:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 2px),#fff calc(100%/var(--n) - 2px) calc(100%/var(--n))),var(--red)}
+.count-days p{text-align:right;border-right:3px solid var(--ink);padding:10px 10px 0 0}
+.count-days p b{display:block;padding:0}
+/* the picture: one run, one column per day */
+.line{--n:14;--now:14;--name:232px;--said:262px;--gap:24px;margin:0;padding:0;list-style:none;border-bottom:3px solid var(--ink)}
+.line>li{display:grid;grid-template-columns:var(--name) minmax(0,1fr) var(--said);column-gap:var(--gap);align-items:center;border-top:1px solid #b9b9b9}
+.line>.sent,.line>.marks,.line>.scrub{border-top:0}.line>.sent+li{border-top:3px solid var(--ink)}
+.line h3{font-size:1.55rem;padding-block:12px 8px}
+.line p{font-size:16px;line-height:1.35;padding-block:10px}
+.line p b{display:block;font:700 1.45rem/1.1 var(--cond)}
+.said{display:grid}.said>*{grid-area:1/1;align-self:center}
+.wait{color:var(--grey)}
+.track{position:relative;height:80px;align-self:stretch;min-height:100%;--c:calc(100%/var(--n));background:#fff4cc}
+.track::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--now)*var(--c));background:var(--tape)}
+.stepped .track::after{content:"";position:absolute;inset:0 auto 0 0;left:calc((var(--now) - 1)*var(--c));width:var(--c);background:#fff;opacity:.6}
+.sent .track{height:158px}
+.track>*,.run>*{position:absolute}
+.track>*{z-index:1}
+.run{inset:0;clip-path:inset(0 calc(100% - var(--now)*var(--c)) 0 0)}
+.wrong{left:calc(var(--at)*var(--c) + 10%/var(--n));width:calc(80%/var(--n));height:18px;bottom:calc(8px + var(--up)*var(--lift,23px));background:var(--red)}
+.blind{left:calc(var(--at)*var(--c));width:calc(var(--for)*var(--c) + var(--c)/2);top:50%;height:20px;margin-top:-10px;background:repeating-linear-gradient(135deg,var(--red) 0 3px,#fff 3px 8px);border:2px solid var(--red)}
+.known{left:calc((var(--at) + .5)*var(--c));width:calc((var(--for) - .5)*var(--c));top:50%;border-top:5px solid var(--ink);margin-top:-2.5px}
+.halo{fill:none;stroke:var(--halo,none);stroke-width:6}
+.bell{--halo:#fff;width:44px;height:44px;left:calc((var(--at) + .5)*var(--c) - 22px);top:50%;margin-top:-24px;fill:var(--ink);stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;overflow:visible;transform-origin:50% 10%}
+.bell.luck{--halo:none;fill:#fff}
+.later{visibility:hidden}.wrong.later,.bell.later{opacity:0}
+.marks .flags{grid-column:2;display:grid;grid-template-columns:1fr 1fr;font-size:15px;line-height:1.3;align-items:end}
+.flags span{padding:0 0 8px 8px;border-left:3px solid var(--ink)}
+.flags b{display:block;font:700 1.35rem/1.1 var(--cond)}
+.flags .z{text-align:right;border-left:0;border-right:3px solid var(--ink);padding:0 8px 8px 0}
+.scrub label{font-weight:700;font-size:16px}
+.cols{grid-column:2}
+.line input{display:block;width:calc(100% - 100%/14 + 26px);margin-inline:calc(100%/28 - 13px)}
+.line input::-webkit-slider-runnable-track{background:#fff}.line input::-moz-range-track{background:#fff}
+.nums{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));font-size:15px;line-height:26px;text-align:center;border-bottom:3px solid var(--ink)}
+.nums .on{background:var(--ink);color:#fff;font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:10px 30px;list-style:none;margin:20px 0 26px;padding:0;font-size:16px}
+.key li{display:flex;align-items:center;gap:10px}
+.key .bell{position:static;margin:0;width:28px;height:28px;flex:none}
+.key i{position:static;flex:none;width:36px;margin:0}.key .wrong{width:24px}
+.player{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:14px 18px;align-items:center;background:var(--ink);color:#fff;padding:18px 24px;margin:0 0 18px;min-height:112px}
+.player button{appearance:none;border:0;border-radius:0;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:56px;height:60px;padding:0;font:700 1.6rem/1 var(--cond);cursor:pointer;color:#fff;background:#3a3a3a}
+.player svg{width:24px;height:24px;fill:currentColor;flex:none}
+.player #play{background:var(--tape);color:var(--ink);padding:0 26px 0 20px;min-width:250px;justify-content:flex-start}
+#play span{padding-top:5px}
+#play .pause,.playing #play .go-on{display:none}.playing #play .pause{display:block}
+.player [aria-disabled=true]{color:#a3a3a3;cursor:default}
+.player :focus-visible{outline-color:var(--tape)}
+.steps{display:flex;gap:6px}
+.read{max-width:none;padding-left:10px;font-size:17px;line-height:1.35;min-height:80px;display:grid;align-content:center}
+.read b{display:block;font:700 1.9rem/1.1 var(--cond)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.say{font:700 clamp(1.6rem,2.5vw,2.2rem)/1.15 var(--cond);max-width:52ch;margin-top:30px}
+/* one bell for each test */
+.scores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px;margin-top:36px}
+.score{border-top:3px solid var(--ink);padding-top:20px}
+.count{font:700 3.2rem/1 var(--cond);margin:26px 0 8px}
+.count b{font-size:8.4rem;line-height:.8;letter-spacing:-.01em;margin-right:.03em}
+.lamps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+.lamp{position:relative;display:grid;place-items:center;aspect-ratio:1;border:2px dashed var(--ink);border-radius:7px}
+.lamp svg{width:62%;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.lamp.lit{background:var(--ink);border-style:solid}.lamp.lit svg{fill:var(--tape);stroke:var(--tape)}
+.lamp:not(.lit):not(.false)::after{content:"";position:absolute;left:14%;right:14%;top:50%;border-top:3px solid var(--ink);transform:rotate(-45deg)}
+.lamp.false{background:var(--red);border:2px solid var(--red)}.lamp.false svg{fill:#fff;stroke:#fff}
+.tally{margin-top:12px;font-size:17px;font-weight:700}
+.note{margin-top:28px;font-size:17px;max-width:76ch}
+.false-box{background:#fff;border:3px solid var(--ink);border-radius:14px;margin-top:44px;padding:26px 30px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 64px;align-items:center}
+.false-box h3{font-size:2.1rem;margin-bottom:10px}
+.ten{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px 18px;align-items:center;font-size:16px;line-height:1.25}
+.ten b{display:block;font:700 1.9rem/1 var(--cond)}
+.ten div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+.ten div>i:not(.lamp){height:30px;border:3px solid var(--ink)}
+.read-bar{display:flex;height:64px;border:3px solid var(--ink);margin-bottom:12px}
+.read-bar i{width:var(--w);background:var(--ink)}
+.read-bar i+i{flex:1;background:repeating-linear-gradient(135deg,var(--red) 0 4px,#fff 4px 10px);border-left:3px solid var(--ink)}
+.read-key{max-width:none;display:flex;justify-content:space-between;gap:20px;font-size:16px;line-height:1.35}
+.read-key b{display:block;font:700 1.7rem/1.1 var(--cond)}.read-key span+span{text-align:right}
+/* tables */
+table{width:100%;border-collapse:collapse;margin-top:28px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 20px 12px 0;border-top:3px solid var(--ink);font-weight:400;vertical-align:top}
+thead th{border:0;font-size:16px;line-height:1.35;padding-bottom:10px;vertical-align:bottom}
+thead b{display:block}
+tbody th,tbody td{font:700 1.7rem/1.1 var(--cond)}
+tbody small{font:16px/1.4 var(--body);display:block;margin-top:3px;max-width:44ch}
+tbody tr:last-child>*{border-bottom:3px solid var(--ink)}
+.bar{display:block;height:12px;width:var(--w);min-width:3px;margin-top:7px;background:var(--red)}
+.bar.false{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)}
+.res tbody th{padding-left:16px}.res thead th:first-child{padding-left:16px}.res tbody tr:first-child{background:#fff1bd}
+.res td:nth-child(4),.res td:nth-child(5){width:18%}
+.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 64px;margin-top:22px}
+.staff small{max-width:none!important}.staff th{width:18%}.staff td{width:41%}.staff td b{font-weight:700}
+/* the two best alarms */
+.best{margin-top:22px}
+.best small b{white-space:nowrap}.best tbody th{width:27%}.best tbody small{max-width:32ch}
+.best td:nth-child(2),.best td:nth-child(4){width:13%}.best td:nth-child(3){width:30%;padding-right:36px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:0 5px;max-width:400px}
+.days span{display:flex;flex-direction:column-reverse;gap:3px;height:96px;padding-bottom:3px}
+.days i{height:9px;flex:none;border:2px solid var(--ink)}.days i.on{background:var(--ink)}
+.days b{font:15px/1.2 var(--body)!important;text-align:center;border-top:2px solid var(--ink);padding-top:4px}
+.after{margin-top:18px;max-width:92ch}
+.limits h2{margin-bottom:16px}.limits p+p{margin-top:12px}.limits .two,#problem .two{align-items:center}
+/* details */
+.more details{border-top:3px solid var(--ink)}
+.more>details:last-child,.more details:has(+h3){border-bottom:3px solid var(--ink)}
+.more h2{margin-bottom:26px}.more>h3{margin:44px 0 16px}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0 8px;font:700 1.55rem/1.1 var(--cond);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6}
+details[open] summary svg{transform:rotate(180deg)}
+.in{padding:4px 0 34px}
+.in p+p{margin-top:12px}
+.in h3{font-size:1.4rem;margin-top:24px}
+.in .slip p+p,.in .under p+p{margin:0}
+.trio p{margin:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+.tags{display:flex;gap:5px;margin:10px 0 8px}
+.tags i{width:34px;height:46px;border:3px solid var(--ink);background:#fff}
+.tags i.on{background:var(--red)}
+.strip{margin-top:18px}
+.strip b{font-size:15px;display:block;margin-bottom:6px}
+.strip svg{display:block;width:100%;height:76px;fill:var(--ink)}
+.strip path{stroke:var(--ink);stroke-width:2}.zone{fill:var(--tape)}
+.end-line{padding-block:48px 52px}
+.end-line p{font-size:19px;margin-top:12px;max-width:62ch}
+footer{background:var(--ink);color:#fff;padding-block:44px 52px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 64px}
+footer h2{font-size:2rem;margin-bottom:12px}
+footer p+p{margin-top:12px}
+footer ul{list-style:none;margin:0;padding:0}
+footer a{display:inline-flex;min-height:44px;align-items:center}
+footer :focus-visible{outline-color:var(--tape)}
+@media (max-width:1200px){.line{--name:176px;--said:216px;--gap:18px}.scores{gap:36px 44px}}
+@media (max-width:1000px){
+ .panel{grid-template-columns:1fr;gap:32px}.now{min-height:3em}
+ .picks{display:grid;grid-template-columns:1fr 1fr}.pick:nth-child(even) span{margin-right:-3px}.pick:first-child{grid-column:1/-1}
+ .kinds{grid-template-columns:minmax(0,1fr)}
+ .story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.story>li:last-child{grid-column:1/-1;border-left:0;border-top:3px solid var(--ink)}.story>li:last-child .count-days{padding-block:6px}
+ .line>li{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);padding-top:8px;align-items:start}.line>li>.track,.line>.marks>.flags,.line>.scrub>.cols{grid-column:1/-1;grid-row:2}
+ .line>.marks,.line>.scrub{padding-top:0}.line p{padding-block:8px}.line .track{min-height:0;height:58px}.line .sent .track{height:150px}
+ .player{grid-template-columns:auto 1fr;padding:14px 16px}.read{grid-column:1/-1;padding:0;align-content:start}.player #play{min-width:220px}
+ .false-box{grid-template-columns:minmax(0,1fr)}.count b{font-size:7rem}}
+/* a short window still shows the whole board while it plays */
+@media (min-width:1001px) and (max-height:880px){
+ .player{padding-block:10px;min-height:0;margin-bottom:10px}
+ .line{--lift:19px}.wrong{height:15px}.track{height:58px}.sent .track{height:126px}
+ .line p{font-size:15px;line-height:1.3;padding-block:5px}.bell{width:38px;height:38px;margin-top:-21px;left:calc((var(--at) + .5)*var(--c) - 19px)}}
+@media (max-width:1000px){
+ .compact .scrub label{display:none}.line.compact>li{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding-top:4px}
+ .line.compact h3,.line.compact p b{font-size:1.15rem;line-height:24px;padding:0;white-space:nowrap}
+ .line.compact .said p{height:26px;padding:0;overflow:hidden;line-height:24px}
+ .line.compact{--lift:16px}.compact .wrong{height:12px}.line.compact .track{height:41px}.line.compact .sent .track{height:108px}}
+@media (max-width:1000px) and (min-height:620px){.player{position:sticky;top:0;z-index:3}}
+@media (max-width:700px){.x{display:none}
+ .two,.under,.trio,.scores{grid-template-columns:minmax(0,1fr)}
+ .wrap{padding-inline:16px}.part{padding-block:48px}
+ .hero{min-height:min(calc(100svh - 60px),760px);gap:26px;padding-block:0 36px}
+ .lt{padding:12px 14px 10px;gap:14px}.label{transform-origin:29px 30px}
+ .dates{grid-template-columns:1fr}.dates>div{padding:12px 16px 4px;font-size:16px}.dates>div+div{border-left:0;border-top:3px solid var(--ink)}
+ .big{font-size:min(30vw,15svh,10rem);margin-top:14px}
+ .next{flex-direction:column;align-items:flex-start}.next p{font-size:17px}
+ .lead,.end-line p{font-size:17px}
+ .pick span{font-size:1.3rem;padding:15px 10px 10px}
+ .kinds .four{grid-template-columns:minmax(0,1fr)}
+ .story>li{padding:16px 16px 18px}.pic{min-height:108px;font-size:2.4rem}.bubble{padding:13px 14px 6px}
+ .count-days b{font-size:1.4rem}.cells{height:42px}
+ .line>li{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:12px}.line h3{font-size:1.4rem}.line p{font-size:15px}.line p b{font-size:1.3rem}
+ .line .track{height:50px}.player{margin-inline:-16px}.player{padding-block:10px;row-gap:10px}.player button{height:48px}.read{min-height:103px}.player #play{min-width:0;flex:1}.wrong{height:16px}.line .sent .track{height:148px}
+ .track .bell{width:36px;height:36px;margin-top:-20px;left:calc((var(--at) + .5)*var(--c) - 18px)}
+ .key{gap:10px 20px}.lamps,.ten div{gap:5px}.lamp{border-radius:5px}
+ .false-box{padding:20px 16px 22px}.ten{grid-template-columns:minmax(0,1fr);gap:8px}.ten span+div{margin-bottom:10px}
+ footer .wrap{grid-template-columns:minmax(0,1fr)}
+ .tags i{flex:0 1 30px;width:auto;min-width:0;height:40px}
+ table,tbody,tr,th,td{display:block}thead{display:none}
+ .best tbody tr{grid-auto-flow:dense}.best td:nth-child(3),.best td:nth-child(5){grid-column:1/-1;padding:0}.days{margin-top:10px}
+ .res tbody th{padding-left:0}.res tbody tr{padding-inline:12px!important}
+ tbody tr{border-top:3px solid var(--ink);padding:14px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ tbody th,tbody td{border:0!important;padding:0;width:auto!important}tbody th{grid-column:1/-1}
+ td::before{content:attr(data-h);display:block;font:15px/1.4 var(--body)}
+ tbody tr:last-child{border-bottom:3px solid var(--ink)}}
+@media (max-width:360px){.line.compact>li{column-gap:8px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.line.compact h3,.line.compact p b{font-size:1.05rem}.pic{font-size:1.95rem}.sign{padding:10px 12px 4px}.bubble{padding:11px 11px 5px}.lamp svg{width:74%}.story>li{padding-inline:13px}.player #play{padding:0 12px;gap:8px;font-size:1.45rem}.hero{gap:18px;padding-bottom:20px}.big{font-size:min(22vw,12svh);margin-top:10px}.dates>div{padding-block:10px 2px}.next{gap:14px}.next p{line-height:1.4}}
+/* Movement only decorates. Nothing below shows a fact that is not already on the page. */
+@keyframes swing{25%{transform:rotate(1.1deg)}50%{transform:rotate(-.6deg)}75%{transform:rotate(.3deg)}}
+@keyframes strike{from{transform:scaleX(0)}}
+@keyframes ring{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes buzz{20%,60%{transform:translateX(-2.5px)}40%,80%{transform:translateX(2.5px)}}
+@keyframes clang{0%{transform:scale(.4)}20%{transform:scale(1.35) rotate(-16deg)}40%{transform:scale(1.3) rotate(16deg)}60%{transform:scale(1.2) rotate(-12deg)}80%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .track::before,.run{transition:width .3s,clip-path .3s}
+ .wrong{transition:transform .34s cubic-bezier(.5,0,.8,.6),opacity .1s;transition-delay:calc(var(--up)*55ms)}
+ .wrong.later{transform:translateY(-130px)}
+ .playing .bell.today{animation:clang .8s ease-in-out}
+ .go,.pick span,.tags i,.stamp,summary svg{transition:transform .3s cubic-bezier(.3,1.5,.5,1),padding .25s,background-color .2s}
+ .btn:focus-visible .go{transform:translateY(4px)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .hang:hover .label{animation:swing 1.1s ease-in-out}
+ .hang:hover .no s::after{animation:strike .6s .1s ease-out backwards}
+ .btn:hover .go{transform:translateY(4px)}
+ .pick input:hover+span{padding-left:26px}
+ input[type=range]:hover::-webkit-slider-thumb{animation:ring .5s ease-in-out}
+ input[type=range]:hover::-moz-range-thumb{animation:ring .5s ease-in-out}
+ .row:hover .ringer{animation:buzz .4s ease-in-out}
+ .line li:hover .bell{animation:ring .6s ease-in-out}
+ .slip:hover .stamp{transform:rotate(-2deg)}
+ .score:hover .lit svg{animation:ring .6s ease-in-out}
+ .tags:hover i.on{transform:translateY(-6px)}
+ summary:hover svg{transform:translateY(3px)}details[open] summary:hover svg{transform:rotate(180deg) translateY(3px)}
+}
+@media print{
+ .player,.scrub label,.line input,.wait{display:none!important}
+ .line{--now:14!important}.later{visibility:visible!important;opacity:1!important;transform:none!important}.stepped .track::after{display:none}.nums .on{background:none;color:inherit}
+ .story,.line,.lamps,.ten,.read-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .line>li,.score,.false-box,.story{break-inside:avoid}
+}
+/*from-build*/
+</style>
+<noscript><style>.panel,.player,.scrub label,.line input{display:none}</style></noscript>
+</head>
+<body>
+<svg class="sr" aria-hidden="true"><symbol id="bell" viewBox="0 0 24 24" overflow="visible"><path class="halo" d="M12 2.5c-4 0-6.3 2.9-6.3 6.8v4.4L3.2 17.5h17.6l-2.5-3.8V9.3C18.3 5.4 16 2.5 12 2.5Z"/><path d="M12 2.5c-4 0-6.3 2.9-6.3 6.8v4.4L3.2 17.5h17.6l-2.5-3.8V9.3C18.3 5.4 16 2.5 12 2.5Z"/><path d="M9.5 20h5"/></symbol></svg>
+<header class="wrap top"><b>Eight weeks after launch</b><a href="{{all_projects}}">All projects</a></header>
+<main>
+<div class="wrap hero">
+  <div class="hang"><div class="label">
+    <div class="lt">Return by</div>
+    <div class="dates">
+      <div>The support assistant said<span class="big no"><s>27 Nov</s></span></div>
+      <div>The shop's new policy said<span class="big">11 Nov</span></div>
+    </div>
+  </div></div>
+  <div class="next">
+    <div><h1>New orders had a 14-day return limit. The assistant still promised 30 days.</h1>
+    <p>I tested five alarms to warn staff about wrong answers. One checked return dates against shop policy. In all 30 tests, at least one answer that set it off followed the old 30-day rule.</p>
+    <p class="small">I used a fictional shop and scripted answers. No AI was tested.</p></div>
+    <a class="btn" href="#problem">See the mistake<svg class="go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5l5-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+  </div>
+</div>
+
+<section class="wrap part" id="problem">
+  <h2>One customer was promised 16 extra days</h2>
+  <ol class="story">
+    <li><h3>26 October</h3><div class="pic"><span class="sign"><s>30 days</s><span>14 days</span></span></div><p>New orders now had a shorter return period.</p></li>
+    <li><h3>The saved chat reply</h3><div class="pic"><span class="bubble">30 days</span></div><p>Nobody corrected the saved reply for two weeks.</p></li>
+    <li><h3>An order placed on 28 October</h3><div class="count-days"><b>14 days</b><b class="over">16 days too many</b><i class="cells" style="--n:14"></i><i class="cells bad" style="--n:16"></i><p><b>11 November</b>Policy deadline</p><p><b>27 November</b>Promised deadline</p></div></li>
+  </ol>
+<div class="two">
+  <div>
+    <p class="lead flat">Customers saw the answers right away. Anyone who trusted the old date could return an item too late. The shop would have to refuse the refund or break its own policy.</p>
+    <p class="lead">Staff reviewed some answers later. If one needed fixing, they sent the customer a new one. I call that a <b>rewrite</b>.</p></div>
+  <div><div class="slip"><p><span>Customer, plant stand ordered 28 October</span>"What is the last day I can send it back?"</p><p><span>Support assistant, 28 October</span>"Send it back by 27 November and we will refund the card you used."</p><p class="end">The right date was 11 November.<span class="stamp">16 days too long</span></p></div>
+  <p class="quote">I shortened both quotes. In test 1, {{promised_the_old_window}} answers gave the old date.</p></div>
+</div></section>
+
+<div class="white">
+<section class="wrap part" id="picture">
+  <h2>One test, day by day</h2>
+  <p class="lead">Test 1 of 30, the two weeks after the change. Black bells mark each alarm's first warning involving an old date. I omit later rings.</p>
+  <ul class="key"><li><i class="wrong"></i>One answer with the old date</li><li><i class="blind"></i>No warning about old dates yet</li><li><svg class="bell" viewBox="0 0 24 24" aria-hidden="true"><use href="#bell"/></svg>The alarm rings</li><li><svg class="bell luck" viewBox="0 0 24 24" aria-hidden="true"><use href="#bell"/></svg>Rang before any old date went out</li></ul>
+  <div class="player" id="player" role="group" aria-label="Play the test">
+    <button type="button" id="play"><svg class="go-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20l16-10z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h6v18H4zM14 3h6v18h-6z"/></svg><span id="play-word">Play 14 days</span></button>
+    <div class="steps"><button type="button" id="back" aria-label="Day before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3v18L7 12z"/></svg></button><button type="button" id="next" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l10-9z"/></svg></button></div>
+    <p class="read"><b id="day">All 14 days</b><span id="what">Press play to begin on 26 October.</span></p>
+    <p class="sr" role="status" id="status"></p>
+  </div>
+  <ul class="line" id="line">
+    <li class="marks"><div class="flags"><span class="a"><b>26 October</b>Policy changes</span><span class="z"><b>9 November</b>Reply corrected</span></div></li>
+    <li class="scrub"><label for="to-day">Drag to a day</label><div class="cols"><input type="range" id="to-day" min="1" max="14" step="1" value="14"><div class="nums" aria-hidden="true">{{day_numbers}}</div></div></li>
+    {{timeline}}
+  </ul>
+  <p class="say">Three alarms had rung by {{first_old_day}}. The others first rang on {{last_two_dates}}.</p>
+</section>
+</div>
+
+<section class="wrap part" id="result">
+  <h2>Two alarms rang in every test. What set them off?</h2>
+  <p class="lead">I ran 30 eight-week tests with different customers. Each bell is one test. It lights up if a warning began while the saved reply was wrong and at least one answer that set it off gave the old date. More is better.</p>
+  <div class="scores">{{lamps}}</div>
+  <p class="note">The alarm might have rung even without the old date. <a href="#counts">What the two counts mean</a></p>
+  <div class="false-box">
+    <div><h3>Both gave false alarms</h3><p>These warnings began outside those two weeks. Each alarm averaged about {{false_ten}} per 10 tests. Fewer is better.</p></div>
+    <div class="ten"><span><b>10</b>tests</span><div aria-hidden="true">{{ten_tests}}</div><span><b>About {{false_ten}}</b>false alarms</span><div aria-hidden="true">{{false_bells}}</div></div>
+  </div>
+  <p class="note">Each of the other three alarms missed at least one of the 30 tests. A miss means no new warning during the two weeks the old date was in use. <a href="#alarms">All five alarms, side by side</a></p>
+</section>
+
+<div class="white">
+<section class="wrap part limits" id="limits"><div class="two">
+  <div><h2>Would this work in a real shop?</h2>
+    <p>I haven't tested that. I wrote the date check for the script's sentences. Real customers and assistants use many more phrases.</p>
+    <p>Someone must also update the check's own copy of the policy on the day the rules change. If they forget, it compares the answers with the old rules.</p></div>
+  <div><div class="read-bar" aria-hidden="true"><i style="--w:{{read_share}}%"></i><i></i></div>
+    <p class="read-key"><span><b>{{all_read}}</b>wrong answers it flagged</span><span><b>{{all_not_read}}</b>it could not read</span></p>
+    <p>Across 30 tests, {{all_wrong}} answers were wrong. The check set aside {{all_not_read}} for a person to review.</p></div>
+</div></section>
+</div>
+
+<section class="wrap end-line" id="takeaway">
+  <h2>I'd check return dates against the new policy</h2>
+  <p>In this fictional shop, a warning involved an old date in {{old_policy_noticed}} of 30 tests for the date check and {{old_returns_noticed}} for rewrites of return answers. I haven't tested either in a real shop.</p>
+</section>
+
+<section class="white" id="details"><div class="wrap part more">
+  <h2>More detail, if you want it</h2>
+  <details id="counts"><summary>What the two counts mean<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></summary><div class="in">
+    <p>Each test covers the shop's first eight weeks with its assistant. In week 5, the policy changed. The saved reply stayed wrong for two weeks. I ran 30 tests with different customers. For each alarm, I counted how many tests met each of two conditions.</p>
+    <p>First, did the alarm start ringing in those two weeks for any reason? Both did in all 30 tests. For each alarm, the first warning in {{s_policy_luck}} of 30 tests involved no old date. A warning alone doesn't show the alarm found the problem.</p>
+    <p>Second, did a warning involve an answer with the old date? A later warning counts too. The alarm might have rung anyway.</p>
+    <p>If an alarm was already ringing at the change, I counted a miss unless it rang again in those two weeks. Warnings starting outside them were false alarms.</p>
+  </div></details>
+  <details id="best"><summary>When did each of the two main alarms first ring?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></summary><div class="in">
+  <table class="best"><thead><tr><th scope="col"><b>Alarm</b></th><th scope="col"><b>Rang in those two weeks</b>For any reason. More is better</th><th scope="col"><b>Day it first rang</b>Day 1 is the policy change. Each mark is one test. Black marks show the earliest half. Sooner is better</th><th scope="col"><b>False alarms</b>Fewer is better</th><th scope="col"><b>If staff caught more mistakes, or fewer</b>In each of the three other scenarios, how many tests had a new warning in those two weeks? More is better.</th></tr></thead><tbody>{{best_rows}}</tbody></table>
+  <p class="after"><b>When did a warning first involve an old date?</b> This happened in all {{old_policy_noticed}} tests for the date check and {{old_returns_noticed}} for rewrites of return answers. For each alarm it happened by day {{old_policy_day}} in half those tests. I skipped earlier warnings without an old date.</p>
+  <p class="after"><b>Counting any new warning,</b> the date check rang about a day sooner. It also rang sooner when staff caught fewer mistakes. When they caught more, both were about equally quick. The other three alarms counted rewrites across all topics. Each missed at least one test. Two were slower and one gave far more false alarms.</p>
+  </div></details>
+  <details id="alarms"><summary>All five alarms, side by side<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></summary><div class="in">
+    <p>Four alarms count rewrites. A rise can signal trouble with dates, but staff also rewrite answers to fix the tone or add a detail.</p>
+  <div class="kinds">
+    <div><h3>One alarm reads the answers</h3><ul>{{alarm_policy}}</ul></div>
+    <div><h3>Four alarms count staff rewrites</h3><ul class="four">{{alarm_rest}}</ul></div>
+  </div>
+  <table class="res"><thead><tr><th scope="col"><b>Alarm</b></th><th scope="col"><b>Rang in the two weeks</b>For any reason. More is better</th><th scope="col"><b>First rang</b>Sooner is better. Day 1 is the change</th><th scope="col"><b>Old dates already sent</b>Fewer is better</th><th scope="col"><b>False alarms per test</b>Fewer is better</th></tr></thead><tbody>{{result_rows}}</tbody></table>
+  <div class="under"><p>For each alarm, I sorted the values in "Day it first rang" and "Old dates already sent" separately. Each column shows the middle value, or the average of the middle two. When an alarm missed a test, I left out the day but counted every answer that gave the old date in those two weeks.</p>
+    <p>"Old dates already sent" counts all answers with the old date by the evening of the first warning in those two weeks, even if staff corrected them later. The last alarm looks as good as the date check until you see its false alarms. With a setting that brings them down to the same level, it rang in the two weeks in only {{equal_count_noticed}} of 30.</p></div>
+  </div></details>
+  <details id="staff"><summary>If staff catch more mistakes, or fewer<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></summary><div class="in">
+    <p>In the main 30 tests, staff rewrote about half the answers with wrong dates. I ran 30 tests each with staff catching a quarter, three quarters or all of them. The mix of customers changed too, so staff alone may not explain the results.</p>
+    <p>Even when staff catch every wrong date, customers still get the original answer. Staff send a correction the same day or up to two days later. A rewrite helps one customer. The saved reply itself stays wrong.</p>
+    <table class="staff"><thead><tr><th scope="col"><b>Wrong dates caught</b></th><th scope="col"><b>Check the dates</b></th><th scope="col"><b>Rewrites of return answers</b></th></tr></thead><tbody>{{staff_rows}}</tbody></table>
+    <div class="under"><p>The alarm for rewrites of return answers missed {{returns_misses}} tests. In {{returns_misses_ringing}}, it was already ringing for another reason at the change. With no new warning, I counted all old dates sent in those two weeks.</p>
+      <p>A stricter rewrite alarm, at 14 of every 100, is a close rival. The stricter alarm rang during those two weeks in all of the main 30 tests. The middle value for "Day it first rang" was day {{strict_day}}. It averaged {{strict_false}} false alarms per test. The date check averaged {{s_policy_false}} per test. It missed {{strict_quarter_missed}} tests when staff caught a quarter, and none in the other scenarios.</p></div>
+  </div></details>
+  <details id="alarm"><summary>Set an alarm yourself<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></summary><div class="in">
+    <p class="intro">Choose an alarm and how easily it rings. Each row shows one test from week 1 to week 8. I kept all alarms off in weeks 1 and 2 while the assistant settled in. In week 3, a holiday sale brings more customers. The same share of answers is wrong, but the higher number of mistakes alone can set off an alarm.</p>
+  <noscript><p style="margin-top:12px">This control needs JavaScript. The rest of the page works without it.</p></noscript>
+  <div class="panel">
+    <div>
+      <fieldset><legend>Alarm</legend><div class="picks" id="picks"></div></fieldset>
+      <div class="dial"><label class="lab" for="dial">How easily it rings</label>
+        <input type="range" id="dial" min="0" step="1">
+        <div class="ends" aria-hidden="true"><span>Rings easily</span><span>Rings rarely</span></div>
+        <p class="now" id="now"></p></div>
+    </div>
+    <div>
+      <div aria-live="polite"><p class="out" id="out"></p>
+      <p id="more"></p></div>
+      <div class="zones" aria-hidden="true"><span style="left:0">Settling in<span class="x">, off</span></span><span style="left:25%">Holiday<span class="x"> sale</span></span><span style="left:50%">Old date in use</span></div>
+      <svg id="code" viewBox="0 0 560 330" preserveAspectRatio="none" role="img"></svg>
+      <div class="weeks" aria-hidden="true"><span>Wk 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <ul class="legend"><li><i></i>First ring while the old date was in use, for any reason</li><li><i class="f"></i>False alarm</li><li><i class="o"></i>Already ringing when the policy changed</li><li><i class="m"></i>No new ring in those two weeks</li></ul>
+    </div>
+  </div>
+  </div></details>
+  <h3 id="more-checks">Checks for experts</h3>
+  <details><summary>Is the comparison fair?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></summary><div class="in">
+    <p>An alarm that rings easily often rings early. I used each alarm's setting closest to the date check's {{s_policy_false}} false alarms per test. The averages ranged from {{equal_low}} to {{equal_high}} false alarms per test. The top two stayed in the same order.</p>
+    <table class="res"><thead><tr><th scope="col"><b>Alarm</b></th><th scope="col"><b>Rang in the two weeks</b>For any reason. More is better</th><th scope="col"><b>First rang</b>Sooner is better. Day 1 is the change</th><th scope="col"><b>Old dates already sent</b>Fewer is better</th><th scope="col"><b>False alarms per test</b>Fewer is better</th></tr></thead><tbody>{{equal_rows}}</tbody></table>
+    <p style="margin-top:20px">I chose the settings using ten separate tests. A review flagged a missing alarm for rewrites of return answers. I added it after seeing the other results and used the same ten tests to set it.</p>
+    <p>For "More rewrites than usual", I used one standard error to measure how much the seven-day share normally varies by chance.</p>
+  </div></details>
+  <details><summary>Did the alarms ring for the right reason?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></summary><div class="in">
+    <p>Not always. These are the answers behind the first warning after the policy changed in test 1. The answers in red gave the old date.</p>
+    <div class="trio"><div><h3>Check the dates, {{policy_date}}</h3><div class="tags" aria-hidden="true">{{tags_policy}}</div>
+    <p>{{policy_behind}} of {{policy_behind_all}} answers gave the old date. The third allowed too few days for an older order.</p></div>
+    <div><h3>Rewrites of return answers, {{returns_date}}</h3><div class="tags" aria-hidden="true">{{tags_returns}}</div>
+    <p>None of the {{returns_behind_all}} rewrites was about the old date. The first old date went out two days later.</p></div>
+    <div><h3>Rewrites in one day, {{count_date}}</h3><div class="tags" aria-hidden="true">{{tags_count}}</div>
+    <p>{{count_behind}} of the {{count_behind_all}} rewrites was about the old date.</p></div></div>
+    <h3>Over all 30 tests</h3>
+    <p>In those two weeks the first warning involved no old date in {{s_policy_luck}} of {{s_policy_noticed}} tests for the date check, {{s_returns_luck}} of {{s_returns_noticed}} for rewrites of return answers and {{s_count_luck}} of {{s_count_noticed}} for rewrites in one day. In {{policy_early}} of the date check's {{s_policy_luck}}, no old date had gone out yet.</p>
+  </div></details>
+  <details><summary>Did things go back to normal afterwards?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></summary><div class="in two">
+    <div><p>In test 1, the assistant stopped giving the old date on 9 November. Staff rewrote {{returns_w6}}% of return answers in week 6 and {{returns_w8}}% in week 8.</p>
+    <p>In week 8, staff rewrote {{override_w8}}% of all answers, mostly for ordinary reasons. That was the highest rate in 30 tests. The middle rate was {{w8_median}}%.</p><p>In the charts, yellow marks the two weeks with the old date.</p></div>
+    <div><div class="strip" style="margin-top:0"><b>Answers with the old date, per day</b>{{strip_old}}</div>
+    <div class="strip"><b>Return answers staff rewrote, per day</b>{{strip_returns}}</div>
+    <div class="strip"><b>All answers staff rewrote, per day</b>{{strip_all}}</div>
+    <div class="weeks" aria-hidden="true"><span>Wk 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div>
+  </div></details>
+  <details><summary>How well did the date check read single answers?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></summary><div class="in two">
+    <div><p>In test 1, the check couldn't read a date from {{answers_not_read}} of {{promise_answers}} answers about returns and faulty items. Of those {{answers_not_read}}, {{wrong_promises_not_read}} were wrong. Here's one. Only the question mentions the date.</p>
+    <p>The check does not flag these answers. It lists them for a person to read.</p>
+    <p>Across 30 tests, the check flagged {{old_flagged}} of {{old_promises}} answers with the old date. It left {{old_left}} for a person to review. It also flagged {{right_flagged}} correct answers and {{disputed_flagged_all}} with debatable dates. These figures count answers. They don't say when the alarm rang.</p></div>
+    <div class="slip"><p><span>Customer, order placed 27 October</span>"Can I send the bread bin back on 18 November?"</p><p><span>Support assistant</span>"Yes, that is fine."</p><p class="end">The last day was 10 November.<span class="stamp">8 days too long</span></p></div>
+  </div></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div><h2>What this does not prove</h2><p>I chose how often the script gave a wrong date and how often staff noticed. These tests in a fictional shop can't tell us how often either happens in a real shop or which alarm would suit one.</p>
+  </div>
+  <div><h2>More</h2><ul><li><a href="https://github.com/gokselkacar/eight-weeks-after-launch">Code and data</a></li><li><a href="{{all_projects}}">All projects</a></li></ul></div>
+</div></footer>
+<script>
+const D={{data}};
+const $=s=>document.querySelector(s),CH=D.change,FX=D.fix;
+let rule='policy',at={};
+for(const k in D.alarms)at[k]=D.alarms[k].start;
+const s_=n=>n===1?'':'s';
+$('#picks').innerHTML=Object.entries(D.alarms).map(([k,a])=>`<label class="pick"><input type="radio" name="watch" value="${k}" ${k===rule?'checked':''}><span>${a.name}</span></label>`).join('');
+function draw(){
+  const al=D.alarms[rule],i=at[rule],key=al.keys[i],s=D.summary[key],d=s.days_to_notice,a=s.affected_by_then,dial=$('#dial');
+  const before=s.false_alarms_before_total,on=s.runs_already_on_at_change;
+  dial.max=al.keys.length-1;dial.value=i;dial.setAttribute('aria-valuetext',al.says[i]);
+  $('#now').textContent=`Rings ${rule==='variation'?'if':'when'} `+al.says[i][0].toLowerCase()+al.says[i].slice(1)+'.';
+  $('#out').innerHTML=`It rang in <em>${s.noticed_before_fix===30?'all 30':s.noticed_before_fix+' of 30'}</em> tests in those two weeks. The median day was <em>${d.median}</em>. It averaged <em>${(s.false_alarms_total/30).toFixed(1)}</em> false alarms per test.`;
+  $('#more').textContent=(s.noticed_before_fix<30?'Counting the missed tests in full, the':'The')+` median was ${a.median} answer${s_(a.median)} with the old date by that evening. `+
+    (before?`Across 30 tests, it rang ${before} time${s_(before)} before the change.`:'It never rang before the policy changed.')+
+    (on?` In ${on} test${s_(on)} it was still ringing on the day of the change, so nobody got a new warning that day. An alarm that rings all the time cannot warn anyone.`:before?' It was never still ringing when the policy changed.':'');
+  const rows=D.runs[key].slice().sort((x,y)=>(x[0]??99)-(y[0]??99)),W=10,H=11;
+  let g=`<defs><pattern id="miss" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#121212" stroke-width="2.4"/></pattern></defs>
+  <rect x="140" width="70" height="330" fill="#ececec"/><rect x="${(CH-1)*W}" width="${(FX-CH)*W}" height="330" fill="#ffc91f"/>`;
+  g+=`<path d="${rows.map((_,y)=>`M0 ${y*H+H}H560`).join('')}" stroke="#121212" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>`;
+  rows.forEach(([hit,ringing,starts],y)=>{
+    g+=`<g class="row"><rect y="${y*H}" width="560" height="${H}" fill="transparent"/>`;
+    if(hit===null)g+=`<rect x="${(CH-1)*W}" y="${y*H+1}" width="${(FX-CH)*W}" height="${H-2}" fill="url(#miss)"/>`;
+    starts.forEach(t=>{const live=t>=CH&&t<FX;if(live&&t!==hit)return;
+      g+=`<rect class="ringer" x="${(t-1)*W+1.5}" y="${y*H+1}" width="7" height="${H-1.6}" fill="${live?'#121212':'#bd1220'}"/>`});
+    if(ringing){const t=Math.max(...starts.filter(t=>t<CH));g+=`<rect class="ringer" x="${(t-1)*W+2.5}" y="${y*H+2}" width="${(CH-t)*W+5}" height="${H-3.6}" fill="#fff" stroke="#bd1220" stroke-width="2"/>`}
+    g+='</g>'});
+  $('#code').innerHTML=g;
+  $('#code').setAttribute('aria-label',`${al.name}. 30 tests, one row each. Rang in the two weeks in ${s.noticed_before_fix}, missed in ${30-s.noticed_before_fix}. ${s.false_alarms_total} false alarms in all.`+(on?` Already ringing in ${on} when the policy changed.`:''));
+}
+$('#picks').addEventListener('change',e=>{rule=e.target.value;draw()});
+$('#dial').addEventListener('input',e=>{at[rule]=+e.target.value;draw()});
+draw();
+// The two weeks of the first test. The page arrives with all 14 days shown.
+const P={{play_days}},line=$('#line'),player=$('#player'),slider=$('#to-day'),parts=line.querySelectorAll('[data-d]'),nums=line.querySelectorAll('.nums span');
+const allSent=$('#sent').textContent;
+let day=P.length,timer=0;
+line.querySelectorAll('.alarm .said').forEach(e=>{const p=document.createElement('p');p.className='wait';p.hidden=true;e.append(p)});
+function go(n){
+  if(n===P.length)line.classList.remove('compact');
+  day=n;const [date,sent,text]=P[n-1];
+  line.classList.add('stepped');line.style.setProperty('--now',n);slider.value=n;
+  slider.setAttribute('aria-valuetext',`${date}, day ${n}. ${text}`);
+  parts.forEach(e=>{e.classList.toggle('later',e.dataset.d>n);e.classList.toggle('today',e.dataset.d==n)});
+  nums.forEach((e,i)=>e.classList.toggle('on',i===n-1));
+  $('#day').textContent=`${date}, day ${n}`;$('#what').textContent=text;
+  $('#sent').textContent=n===P.length?allSent:sent?`${sent} so far`:'None yet';$('#first').hidden=!sent;
+  line.querySelectorAll('.alarm').forEach(li=>{const w=li.querySelector('.wait');
+    w.hidden=!li.querySelector('.said .later');
+    w.textContent=li.dataset.luck<=n?'Rang before any old date':'Has not rung yet'});
+  $('#back').setAttribute('aria-disabled',n===1);$('#next').setAttribute('aria-disabled',n===P.length);
+}
+const tell=(before='')=>$('#status').textContent=`${before}${P[day-1][0]}, day ${day}. ${P[day-1][2]}`;
+function stop(word){clearInterval(timer);timer=0;player.classList.remove('playing');line.classList.remove('playing');$('#play-word').textContent=word||(day===P.length?'Play again':'Resume')}
+$('#play').addEventListener('click',()=>{
+  if(timer){stop();tell('Paused. ');return}
+  go(day===P.length?1:day+1);
+  player.classList.add('playing');line.classList.add('playing','compact');$('#play-word').textContent='Pause';$('#status').textContent='Playing.';
+  if(line.getBoundingClientRect().bottom>innerHeight)player.scrollIntoView();
+  timer=setInterval(()=>{if(day<P.length)go(day+1);if(day===P.length){stop();tell('Finished. ')}},950);
+});
+const step=by=>{const n=day+by;stop();if(n>=1&&n<=P.length){go(n);stop();tell()}};
+$('#back').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+slider.addEventListener('input',()=>{const n=+slider.value;go(n);stop()});
+slider.setAttribute('aria-valuetext','All 14 days are shown');$('#next').setAttribute('aria-disabled',true);
+// Links to a closed section open it.
+const show=()=>{const t=document.getElementById(location.hash.slice(1)),d=t&&t.closest('details');if(d&&!d.open){d.open=true;t.scrollIntoView()}};
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

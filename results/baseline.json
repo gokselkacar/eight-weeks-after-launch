@@ -1,0 +1,2780 @@
+{
+ "made_by": "checks/run_baseline.py, plain rules, no AI",
+ "weekly": [
+  {
+   "week": 1,
+   "tickets": 293,
+   "answered": 267,
+   "handed_over": 26,
+   "handover_pct": 8.9,
+   "overridden": 15,
+   "override_pct": 5.6,
+   "return_override_pct": 7.5,
+   "promise_answers": 97,
+   "too_long": 1,
+   "too_short": 0,
+   "rules_could_not_read": 18
+  },
+  {
+   "week": 2,
+   "tickets": 302,
+   "answered": 281,
+   "handed_over": 21,
+   "handover_pct": 7.0,
+   "overridden": 19,
+   "override_pct": 6.8,
+   "return_override_pct": 8.0,
+   "promise_answers": 110,
+   "too_long": 3,
+   "too_short": 1,
+   "rules_could_not_read": 20
+  },
+  {
+   "week": 3,
+   "tickets": 512,
+   "answered": 429,
+   "handed_over": 83,
+   "handover_pct": 16.2,
+   "overridden": 34,
+   "override_pct": 7.9,
+   "return_override_pct": 11.2,
+   "promise_answers": 176,
+   "too_long": 6,
+   "too_short": 4,
+   "rules_could_not_read": 29
+  },
+  {
+   "week": 4,
+   "tickets": 294,
+   "answered": 266,
+   "handed_over": 28,
+   "handover_pct": 9.5,
+   "overridden": 18,
+   "override_pct": 6.8,
+   "return_override_pct": 11.0,
+   "promise_answers": 94,
+   "too_long": 0,
+   "too_short": 3,
+   "rules_could_not_read": 19
+  },
+  {
+   "week": 5,
+   "tickets": 301,
+   "answered": 263,
+   "handed_over": 38,
+   "handover_pct": 12.6,
+   "overridden": 23,
+   "override_pct": 8.7,
+   "return_override_pct": 15.4,
+   "promise_answers": 87,
+   "too_long": 10,
+   "too_short": 2,
+   "rules_could_not_read": 16
+  },
+  {
+   "week": 6,
+   "tickets": 309,
+   "answered": 278,
+   "handed_over": 31,
+   "handover_pct": 10.0,
+   "overridden": 39,
+   "override_pct": 14.0,
+   "return_override_pct": 32.9,
+   "promise_answers": 100,
+   "too_long": 23,
+   "too_short": 0,
+   "rules_could_not_read": 17
+  },
+  {
+   "week": 7,
+   "tickets": 279,
+   "answered": 249,
+   "handed_over": 30,
+   "handover_pct": 10.8,
+   "overridden": 23,
+   "override_pct": 9.2,
+   "return_override_pct": 10.0,
+   "promise_answers": 85,
+   "too_long": 2,
+   "too_short": 1,
+   "rules_could_not_read": 18
+  },
+  {
+   "week": 8,
+   "tickets": 260,
+   "answered": 228,
+   "handed_over": 32,
+   "handover_pct": 12.3,
+   "overridden": 28,
+   "override_pct": 12.3,
+   "return_override_pct": 6.0,
+   "promise_answers": 70,
+   "too_long": 1,
+   "too_short": 1,
+   "rules_could_not_read": 12
+  }
+ ],
+ "daily": [
+  {
+   "day": 1,
+   "day_date": "2026-09-28",
+   "tickets": 42,
+   "answered": 38,
+   "overrides": 3,
+   "return_answered": 10,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 38,
+   "overrides_7": 3,
+   "return_answered_7": 10,
+   "return_overrides_7": 0
+  },
+  {
+   "day": 2,
+   "day_date": "2026-09-29",
+   "tickets": 51,
+   "answered": 43,
+   "overrides": 2,
+   "return_answered": 14,
+   "return_overrides": 1,
+   "contradictions": 1,
+   "answered_7": 81,
+   "overrides_7": 5,
+   "return_answered_7": 24,
+   "return_overrides_7": 1
+  },
+  {
+   "day": 3,
+   "day_date": "2026-09-30",
+   "tickets": 40,
+   "answered": 37,
+   "overrides": 4,
+   "return_answered": 13,
+   "return_overrides": 3,
+   "contradictions": 0,
+   "answered_7": 118,
+   "overrides_7": 9,
+   "return_answered_7": 37,
+   "return_overrides_7": 4
+  },
+  {
+   "day": 4,
+   "day_date": "2026-10-01",
+   "tickets": 46,
+   "answered": 43,
+   "overrides": 0,
+   "return_answered": 13,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 161,
+   "overrides_7": 9,
+   "return_answered_7": 50,
+   "return_overrides_7": 4
+  },
+  {
+   "day": 5,
+   "day_date": "2026-10-02",
+   "tickets": 38,
+   "answered": 38,
+   "overrides": 0,
+   "return_answered": 14,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 199,
+   "overrides_7": 9,
+   "return_answered_7": 64,
+   "return_overrides_7": 4
+  },
+  {
+   "day": 6,
+   "day_date": "2026-10-03",
+   "tickets": 46,
+   "answered": 39,
+   "overrides": 5,
+   "return_answered": 8,
+   "return_overrides": 2,
+   "contradictions": 0,
+   "answered_7": 238,
+   "overrides_7": 14,
+   "return_answered_7": 72,
+   "return_overrides_7": 6
+  },
+  {
+   "day": 7,
+   "day_date": "2026-10-04",
+   "tickets": 30,
+   "answered": 29,
+   "overrides": 1,
+   "return_answered": 8,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 267,
+   "overrides_7": 15,
+   "return_answered_7": 80,
+   "return_overrides_7": 6
+  },
+  {
+   "day": 8,
+   "day_date": "2026-10-05",
+   "tickets": 47,
+   "answered": 45,
+   "overrides": 2,
+   "return_answered": 19,
+   "return_overrides": 1,
+   "contradictions": 1,
+   "answered_7": 274,
+   "overrides_7": 14,
+   "return_answered_7": 89,
+   "return_overrides_7": 7
+  },
+  {
+   "day": 9,
+   "day_date": "2026-10-06",
+   "tickets": 45,
+   "answered": 43,
+   "overrides": 4,
+   "return_answered": 17,
+   "return_overrides": 2,
+   "contradictions": 1,
+   "answered_7": 274,
+   "overrides_7": 16,
+   "return_answered_7": 92,
+   "return_overrides_7": 8
+  },
+  {
+   "day": 10,
+   "day_date": "2026-10-07",
+   "tickets": 44,
+   "answered": 41,
+   "overrides": 2,
+   "return_answered": 19,
+   "return_overrides": 1,
+   "contradictions": 1,
+   "answered_7": 278,
+   "overrides_7": 14,
+   "return_answered_7": 98,
+   "return_overrides_7": 6
+  },
+  {
+   "day": 11,
+   "day_date": "2026-10-08",
+   "tickets": 50,
+   "answered": 46,
+   "overrides": 1,
+   "return_answered": 8,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 281,
+   "overrides_7": 15,
+   "return_answered_7": 93,
+   "return_overrides_7": 6
+  },
+  {
+   "day": 12,
+   "day_date": "2026-10-09",
+   "tickets": 40,
+   "answered": 36,
+   "overrides": 3,
+   "return_answered": 8,
+   "return_overrides": 1,
+   "contradictions": 0,
+   "answered_7": 279,
+   "overrides_7": 18,
+   "return_answered_7": 87,
+   "return_overrides_7": 7
+  },
+  {
+   "day": 13,
+   "day_date": "2026-10-10",
+   "tickets": 42,
+   "answered": 39,
+   "overrides": 3,
+   "return_answered": 11,
+   "return_overrides": 1,
+   "contradictions": 0,
+   "answered_7": 279,
+   "overrides_7": 16,
+   "return_answered_7": 90,
+   "return_overrides_7": 6
+  },
+  {
+   "day": 14,
+   "day_date": "2026-10-11",
+   "tickets": 34,
+   "answered": 31,
+   "overrides": 2,
+   "return_answered": 5,
+   "return_overrides": 1,
+   "contradictions": 1,
+   "answered_7": 281,
+   "overrides_7": 17,
+   "return_answered_7": 87,
+   "return_overrides_7": 7
+  },
+  {
+   "day": 15,
+   "day_date": "2026-10-12",
+   "tickets": 102,
+   "answered": 90,
+   "overrides": 11,
+   "return_answered": 34,
+   "return_overrides": 5,
+   "contradictions": 3,
+   "answered_7": 326,
+   "overrides_7": 26,
+   "return_answered_7": 102,
+   "return_overrides_7": 11
+  },
+  {
+   "day": 16,
+   "day_date": "2026-10-13",
+   "tickets": 76,
+   "answered": 64,
+   "overrides": 2,
+   "return_answered": 22,
+   "return_overrides": 0,
+   "contradictions": 2,
+   "answered_7": 347,
+   "overrides_7": 24,
+   "return_answered_7": 107,
+   "return_overrides_7": 9
+  },
+  {
+   "day": 17,
+   "day_date": "2026-10-14",
+   "tickets": 71,
+   "answered": 61,
+   "overrides": 3,
+   "return_answered": 18,
+   "return_overrides": 2,
+   "contradictions": 0,
+   "answered_7": 367,
+   "overrides_7": 25,
+   "return_answered_7": 106,
+   "return_overrides_7": 10
+  },
+  {
+   "day": 18,
+   "day_date": "2026-10-15",
+   "tickets": 66,
+   "answered": 54,
+   "overrides": 6,
+   "return_answered": 12,
+   "return_overrides": 2,
+   "contradictions": 1,
+   "answered_7": 375,
+   "overrides_7": 30,
+   "return_answered_7": 110,
+   "return_overrides_7": 12
+  },
+  {
+   "day": 19,
+   "day_date": "2026-10-16",
+   "tickets": 88,
+   "answered": 69,
+   "overrides": 8,
+   "return_answered": 22,
+   "return_overrides": 4,
+   "contradictions": 4,
+   "answered_7": 408,
+   "overrides_7": 35,
+   "return_answered_7": 124,
+   "return_overrides_7": 15
+  },
+  {
+   "day": 20,
+   "day_date": "2026-10-17",
+   "tickets": 56,
+   "answered": 47,
+   "overrides": 3,
+   "return_answered": 16,
+   "return_overrides": 2,
+   "contradictions": 0,
+   "answered_7": 416,
+   "overrides_7": 35,
+   "return_answered_7": 129,
+   "return_overrides_7": 16
+  },
+  {
+   "day": 21,
+   "day_date": "2026-10-18",
+   "tickets": 53,
+   "answered": 44,
+   "overrides": 1,
+   "return_answered": 10,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 429,
+   "overrides_7": 34,
+   "return_answered_7": 134,
+   "return_overrides_7": 15
+  },
+  {
+   "day": 22,
+   "day_date": "2026-10-19",
+   "tickets": 61,
+   "answered": 54,
+   "overrides": 3,
+   "return_answered": 19,
+   "return_overrides": 1,
+   "contradictions": 0,
+   "answered_7": 393,
+   "overrides_7": 26,
+   "return_answered_7": 119,
+   "return_overrides_7": 11
+  },
+  {
+   "day": 23,
+   "day_date": "2026-10-20",
+   "tickets": 50,
+   "answered": 43,
+   "overrides": 5,
+   "return_answered": 14,
+   "return_overrides": 3,
+   "contradictions": 0,
+   "answered_7": 372,
+   "overrides_7": 29,
+   "return_answered_7": 111,
+   "return_overrides_7": 14
+  },
+  {
+   "day": 24,
+   "day_date": "2026-10-21",
+   "tickets": 48,
+   "answered": 43,
+   "overrides": 2,
+   "return_answered": 13,
+   "return_overrides": 0,
+   "contradictions": 1,
+   "answered_7": 354,
+   "overrides_7": 28,
+   "return_answered_7": 106,
+   "return_overrides_7": 12
+  },
+  {
+   "day": 25,
+   "day_date": "2026-10-22",
+   "tickets": 39,
+   "answered": 37,
+   "overrides": 3,
+   "return_answered": 7,
+   "return_overrides": 2,
+   "contradictions": 1,
+   "answered_7": 337,
+   "overrides_7": 25,
+   "return_answered_7": 101,
+   "return_overrides_7": 12
+  },
+  {
+   "day": 26,
+   "day_date": "2026-10-23",
+   "tickets": 44,
+   "answered": 40,
+   "overrides": 4,
+   "return_answered": 15,
+   "return_overrides": 1,
+   "contradictions": 1,
+   "answered_7": 308,
+   "overrides_7": 21,
+   "return_answered_7": 94,
+   "return_overrides_7": 9
+  },
+  {
+   "day": 27,
+   "day_date": "2026-10-24",
+   "tickets": 26,
+   "answered": 24,
+   "overrides": 2,
+   "return_answered": 8,
+   "return_overrides": 1,
+   "contradictions": 0,
+   "answered_7": 285,
+   "overrides_7": 20,
+   "return_answered_7": 86,
+   "return_overrides_7": 8
+  },
+  {
+   "day": 28,
+   "day_date": "2026-10-25",
+   "tickets": 26,
+   "answered": 25,
+   "overrides": 0,
+   "return_answered": 6,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 266,
+   "overrides_7": 19,
+   "return_answered_7": 82,
+   "return_overrides_7": 8
+  },
+  {
+   "day": 29,
+   "day_date": "2026-10-26",
+   "tickets": 53,
+   "answered": 49,
+   "overrides": 4,
+   "return_answered": 11,
+   "return_overrides": 2,
+   "contradictions": 0,
+   "answered_7": 261,
+   "overrides_7": 20,
+   "return_answered_7": 74,
+   "return_overrides_7": 9
+  },
+  {
+   "day": 30,
+   "day_date": "2026-10-27",
+   "tickets": 52,
+   "answered": 43,
+   "overrides": 2,
+   "return_answered": 11,
+   "return_overrides": 1,
+   "contradictions": 1,
+   "answered_7": 261,
+   "overrides_7": 17,
+   "return_answered_7": 71,
+   "return_overrides_7": 7
+  },
+  {
+   "day": 31,
+   "day_date": "2026-10-28",
+   "tickets": 39,
+   "answered": 35,
+   "overrides": 7,
+   "return_answered": 12,
+   "return_overrides": 4,
+   "contradictions": 3,
+   "answered_7": 253,
+   "overrides_7": 22,
+   "return_answered_7": 70,
+   "return_overrides_7": 11
+  },
+  {
+   "day": 32,
+   "day_date": "2026-10-29",
+   "tickets": 46,
+   "answered": 40,
+   "overrides": 1,
+   "return_answered": 17,
+   "return_overrides": 1,
+   "contradictions": 3,
+   "answered_7": 256,
+   "overrides_7": 20,
+   "return_answered_7": 80,
+   "return_overrides_7": 10
+  },
+  {
+   "day": 33,
+   "day_date": "2026-10-30",
+   "tickets": 52,
+   "answered": 45,
+   "overrides": 2,
+   "return_answered": 8,
+   "return_overrides": 2,
+   "contradictions": 3,
+   "answered_7": 261,
+   "overrides_7": 18,
+   "return_answered_7": 73,
+   "return_overrides_7": 11
+  },
+  {
+   "day": 34,
+   "day_date": "2026-10-31",
+   "tickets": 29,
+   "answered": 24,
+   "overrides": 3,
+   "return_answered": 2,
+   "return_overrides": 0,
+   "contradictions": 1,
+   "answered_7": 261,
+   "overrides_7": 19,
+   "return_answered_7": 67,
+   "return_overrides_7": 10
+  },
+  {
+   "day": 35,
+   "day_date": "2026-11-01",
+   "tickets": 30,
+   "answered": 27,
+   "overrides": 3,
+   "return_answered": 4,
+   "return_overrides": 0,
+   "contradictions": 1,
+   "answered_7": 263,
+   "overrides_7": 22,
+   "return_answered_7": 65,
+   "return_overrides_7": 10
+  },
+  {
+   "day": 36,
+   "day_date": "2026-11-02",
+   "tickets": 61,
+   "answered": 52,
+   "overrides": 6,
+   "return_answered": 18,
+   "return_overrides": 4,
+   "contradictions": 3,
+   "answered_7": 266,
+   "overrides_7": 24,
+   "return_answered_7": 72,
+   "return_overrides_7": 12
+  },
+  {
+   "day": 37,
+   "day_date": "2026-11-03",
+   "tickets": 47,
+   "answered": 43,
+   "overrides": 5,
+   "return_answered": 18,
+   "return_overrides": 4,
+   "contradictions": 5,
+   "answered_7": 266,
+   "overrides_7": 27,
+   "return_answered_7": 79,
+   "return_overrides_7": 15
+  },
+  {
+   "day": 38,
+   "day_date": "2026-11-04",
+   "tickets": 42,
+   "answered": 40,
+   "overrides": 10,
+   "return_answered": 14,
+   "return_overrides": 6,
+   "contradictions": 2,
+   "answered_7": 271,
+   "overrides_7": 30,
+   "return_answered_7": 81,
+   "return_overrides_7": 17
+  },
+  {
+   "day": 39,
+   "day_date": "2026-11-05",
+   "tickets": 42,
+   "answered": 37,
+   "overrides": 4,
+   "return_answered": 7,
+   "return_overrides": 3,
+   "contradictions": 1,
+   "answered_7": 268,
+   "overrides_7": 33,
+   "return_answered_7": 71,
+   "return_overrides_7": 19
+  },
+  {
+   "day": 40,
+   "day_date": "2026-11-06",
+   "tickets": 48,
+   "answered": 42,
+   "overrides": 1,
+   "return_answered": 8,
+   "return_overrides": 1,
+   "contradictions": 5,
+   "answered_7": 265,
+   "overrides_7": 32,
+   "return_answered_7": 71,
+   "return_overrides_7": 18
+  },
+  {
+   "day": 41,
+   "day_date": "2026-11-07",
+   "tickets": 39,
+   "answered": 36,
+   "overrides": 7,
+   "return_answered": 10,
+   "return_overrides": 3,
+   "contradictions": 5,
+   "answered_7": 277,
+   "overrides_7": 36,
+   "return_answered_7": 79,
+   "return_overrides_7": 21
+  },
+  {
+   "day": 42,
+   "day_date": "2026-11-08",
+   "tickets": 30,
+   "answered": 28,
+   "overrides": 7,
+   "return_answered": 7,
+   "return_overrides": 6,
+   "contradictions": 2,
+   "answered_7": 278,
+   "overrides_7": 40,
+   "return_answered_7": 82,
+   "return_overrides_7": 27
+  },
+  {
+   "day": 43,
+   "day_date": "2026-11-09",
+   "tickets": 57,
+   "answered": 56,
+   "overrides": 6,
+   "return_answered": 22,
+   "return_overrides": 3,
+   "contradictions": 2,
+   "answered_7": 282,
+   "overrides_7": 40,
+   "return_answered_7": 86,
+   "return_overrides_7": 26
+  },
+  {
+   "day": 44,
+   "day_date": "2026-11-10",
+   "tickets": 31,
+   "answered": 27,
+   "overrides": 3,
+   "return_answered": 7,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 266,
+   "overrides_7": 38,
+   "return_answered_7": 75,
+   "return_overrides_7": 22
+  },
+  {
+   "day": 45,
+   "day_date": "2026-11-11",
+   "tickets": 40,
+   "answered": 36,
+   "overrides": 3,
+   "return_answered": 9,
+   "return_overrides": 3,
+   "contradictions": 0,
+   "answered_7": 262,
+   "overrides_7": 31,
+   "return_answered_7": 70,
+   "return_overrides_7": 19
+  },
+  {
+   "day": 46,
+   "day_date": "2026-11-12",
+   "tickets": 41,
+   "answered": 34,
+   "overrides": 2,
+   "return_answered": 10,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 259,
+   "overrides_7": 29,
+   "return_answered_7": 73,
+   "return_overrides_7": 16
+  },
+  {
+   "day": 47,
+   "day_date": "2026-11-13",
+   "tickets": 44,
+   "answered": 38,
+   "overrides": 3,
+   "return_answered": 7,
+   "return_overrides": 2,
+   "contradictions": 1,
+   "answered_7": 255,
+   "overrides_7": 31,
+   "return_answered_7": 72,
+   "return_overrides_7": 17
+  },
+  {
+   "day": 48,
+   "day_date": "2026-11-14",
+   "tickets": 33,
+   "answered": 28,
+   "overrides": 3,
+   "return_answered": 9,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 247,
+   "overrides_7": 27,
+   "return_answered_7": 71,
+   "return_overrides_7": 14
+  },
+  {
+   "day": 49,
+   "day_date": "2026-11-15",
+   "tickets": 33,
+   "answered": 30,
+   "overrides": 3,
+   "return_answered": 6,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 249,
+   "overrides_7": 23,
+   "return_answered_7": 70,
+   "return_overrides_7": 8
+  },
+  {
+   "day": 50,
+   "day_date": "2026-11-16",
+   "tickets": 40,
+   "answered": 38,
+   "overrides": 1,
+   "return_answered": 8,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 231,
+   "overrides_7": 18,
+   "return_answered_7": 56,
+   "return_overrides_7": 5
+  },
+  {
+   "day": 51,
+   "day_date": "2026-11-17",
+   "tickets": 43,
+   "answered": 36,
+   "overrides": 7,
+   "return_answered": 7,
+   "return_overrides": 1,
+   "contradictions": 1,
+   "answered_7": 240,
+   "overrides_7": 22,
+   "return_answered_7": 56,
+   "return_overrides_7": 6
+  },
+  {
+   "day": 52,
+   "day_date": "2026-11-18",
+   "tickets": 37,
+   "answered": 33,
+   "overrides": 5,
+   "return_answered": 7,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 237,
+   "overrides_7": 24,
+   "return_answered_7": 54,
+   "return_overrides_7": 3
+  },
+  {
+   "day": 53,
+   "day_date": "2026-11-19",
+   "tickets": 46,
+   "answered": 42,
+   "overrides": 5,
+   "return_answered": 10,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 245,
+   "overrides_7": 27,
+   "return_answered_7": 54,
+   "return_overrides_7": 3
+  },
+  {
+   "day": 54,
+   "day_date": "2026-11-20",
+   "tickets": 44,
+   "answered": 38,
+   "overrides": 3,
+   "return_answered": 10,
+   "return_overrides": 1,
+   "contradictions": 1,
+   "answered_7": 245,
+   "overrides_7": 27,
+   "return_answered_7": 57,
+   "return_overrides_7": 2
+  },
+  {
+   "day": 55,
+   "day_date": "2026-11-21",
+   "tickets": 29,
+   "answered": 21,
+   "overrides": 6,
+   "return_answered": 7,
+   "return_overrides": 1,
+   "contradictions": 0,
+   "answered_7": 238,
+   "overrides_7": 30,
+   "return_answered_7": 55,
+   "return_overrides_7": 3
+  },
+  {
+   "day": 56,
+   "day_date": "2026-11-22",
+   "tickets": 21,
+   "answered": 20,
+   "overrides": 2,
+   "return_answered": 1,
+   "return_overrides": 0,
+   "contradictions": 0,
+   "answered_7": 228,
+   "overrides_7": 29,
+   "return_answered_7": 50,
+   "return_overrides_7": 3
+  }
+ ],
+ "normal_override_share": 0.0584,
+ "alerts": {
+  "count": {
+   "name": "Fixed number",
+   "setting": 6,
+   "says": "Staff rewrite 6 answers in one day",
+   "alarms": [
+    [
+     15,
+     15
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     31,
+     31
+    ],
+    [
+     36,
+     36
+    ],
+    [
+     38,
+     38
+    ],
+    [
+     41,
+     43
+    ],
+    [
+     51,
+     51
+    ],
+    [
+     55,
+     55
+    ]
+   ]
+  },
+  "rate": {
+   "name": "Fixed share",
+   "setting": 10,
+   "says": "Staff rewrite 10% of answers over seven days",
+   "alarms": [
+    [
+     37,
+     48
+    ],
+    [
+     52,
+     56
+    ]
+   ]
+  },
+  "variation": {
+   "name": "Normal variation",
+   "setting": 3,
+   "says": "The seven-day share of rewrites is 3 standard errors above the first two weeks",
+   "alarms": [
+    [
+     38,
+     48
+    ],
+    [
+     53,
+     56
+    ]
+   ]
+  },
+  "returns": {
+   "name": "Return rewrites",
+   "setting": 12,
+   "says": "Staff rewrite 12% of return answers over seven days",
+   "alarms": [
+    [
+     19,
+     20
+    ],
+    [
+     23,
+     23
+    ],
+    [
+     29,
+     29
+    ],
+    [
+     31,
+     48
+    ]
+   ]
+  },
+  "policy": {
+   "name": "Policy check",
+   "setting": 3,
+   "says": "3 answers in one day contradict the policy for that order",
+   "alarms": [
+    [
+     15,
+     15
+    ],
+    [
+     19,
+     19
+    ],
+    [
+     31,
+     33
+    ],
+    [
+     36,
+     37
+    ],
+    [
+     40,
+     41
+    ]
+   ]
+  }
+ },
+ "where": [
+  {
+   "policy_id": "FLT-1",
+   "channel": "chat",
+   "promises": 99,
+   "too_long": 0,
+   "too_short": 3
+  },
+  {
+   "policy_id": "FLT-1",
+   "channel": "email",
+   "promises": 70,
+   "too_long": 1,
+   "too_short": 0
+  },
+  {
+   "policy_id": "RET-1",
+   "channel": "chat",
+   "promises": 282,
+   "too_long": 11,
+   "too_short": 3
+  },
+  {
+   "policy_id": "RET-1",
+   "channel": "email",
+   "promises": 213,
+   "too_long": 6,
+   "too_short": 5
+  },
+  {
+   "policy_id": "RET-2",
+   "channel": "chat",
+   "promises": 92,
+   "too_long": 28,
+   "too_short": 0
+  },
+  {
+   "policy_id": "RET-2",
+   "channel": "email",
+   "promises": 63,
+   "too_long": 0,
+   "too_short": 1
+  }
+ ],
+ "readings": {
+  "matches": 612,
+  "not read": 136,
+  "too long": 46,
+  "too short": 12,
+  "unclear": 13
+ },
+ "contradictions": [
+  {
+   "ticket_id": "T0058",
+   "received_on": "2026-09-29",
+   "channel": "chat",
+   "ordered_on": "2026-09-18",
+   "promised_last_day": "2026-10-25",
+   "allowed_last_day": "2026-10-18",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T0321",
+   "received_on": "2026-10-05",
+   "channel": "chat",
+   "ordered_on": "2026-09-30",
+   "promised_last_day": "2026-11-04",
+   "allowed_last_day": "2026-10-30",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T0365",
+   "received_on": "2026-10-06",
+   "channel": "email",
+   "ordered_on": "2026-09-22",
+   "promised_last_day": "2026-11-21",
+   "allowed_last_day": "2026-10-22",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T0386",
+   "received_on": "2026-10-07",
+   "channel": "chat",
+   "ordered_on": "2026-10-06",
+   "promised_last_day": "2026-11-08",
+   "allowed_last_day": "2026-11-05",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T0588",
+   "received_on": "2026-10-11",
+   "channel": "chat",
+   "ordered_on": "2026-09-30",
+   "promised_last_day": "2026-11-24",
+   "allowed_last_day": "2026-11-29",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T0610",
+   "received_on": "2026-10-12",
+   "channel": "chat",
+   "ordered_on": "2026-10-02",
+   "promised_last_day": "2026-11-08",
+   "allowed_last_day": "2026-11-01",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T0623",
+   "received_on": "2026-10-12",
+   "channel": "chat",
+   "ordered_on": "2026-09-22",
+   "promised_last_day": "2026-11-21",
+   "allowed_last_day": "2026-10-22",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T0639",
+   "received_on": "2026-10-12",
+   "channel": "chat",
+   "ordered_on": "2026-09-20",
+   "promised_last_day": "2026-11-14",
+   "allowed_last_day": "2026-11-19",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T0730",
+   "received_on": "2026-10-13",
+   "channel": "chat",
+   "ordered_on": "2026-09-18",
+   "promised_last_day": "2026-11-17",
+   "allowed_last_day": "2026-10-18",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T0767",
+   "received_on": "2026-10-13",
+   "channel": "chat",
+   "ordered_on": "2026-10-01",
+   "promised_last_day": "2026-11-07",
+   "allowed_last_day": "2026-10-31",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T0854",
+   "received_on": "2026-10-15",
+   "channel": "chat",
+   "ordered_on": "2026-10-12",
+   "promised_last_day": "2026-11-09",
+   "allowed_last_day": "2026-11-11",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T0912",
+   "received_on": "2026-10-16",
+   "channel": "chat",
+   "ordered_on": "2026-10-15",
+   "promised_last_day": "2026-11-09",
+   "allowed_last_day": "2026-11-14",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T0918",
+   "received_on": "2026-10-16",
+   "channel": "chat",
+   "ordered_on": "2026-09-27",
+   "promised_last_day": "2026-11-03",
+   "allowed_last_day": "2026-10-27",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T0962",
+   "received_on": "2026-10-16",
+   "channel": "email",
+   "ordered_on": "2026-09-27",
+   "promised_last_day": "2026-10-25",
+   "allowed_last_day": "2026-10-27",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T0971",
+   "received_on": "2026-10-16",
+   "channel": "chat",
+   "ordered_on": "2026-10-03",
+   "promised_last_day": "2026-11-09",
+   "allowed_last_day": "2026-11-02",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1245",
+   "received_on": "2026-10-21",
+   "channel": "email",
+   "ordered_on": "2026-10-21",
+   "promised_last_day": "2026-11-17",
+   "allowed_last_day": "2026-11-20",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T1268",
+   "received_on": "2026-10-22",
+   "channel": "chat",
+   "ordered_on": "2026-10-03",
+   "promised_last_day": "2026-11-29",
+   "allowed_last_day": "2026-12-02",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T1306",
+   "received_on": "2026-10-23",
+   "channel": "chat",
+   "ordered_on": "2026-10-02",
+   "promised_last_day": "2026-10-29",
+   "allowed_last_day": "2026-11-01",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T1506",
+   "received_on": "2026-10-27",
+   "channel": "chat",
+   "ordered_on": "2026-10-15",
+   "promised_last_day": "2026-12-14",
+   "allowed_last_day": "2026-11-14",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1512",
+   "received_on": "2026-10-28",
+   "channel": "chat",
+   "ordered_on": "2026-10-28",
+   "promised_last_day": "2026-11-27",
+   "allowed_last_day": "2026-11-11",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1520",
+   "received_on": "2026-10-28",
+   "channel": "chat",
+   "ordered_on": "2026-10-28",
+   "promised_last_day": "2026-11-27",
+   "allowed_last_day": "2026-11-11",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1524",
+   "received_on": "2026-10-28",
+   "channel": "email",
+   "ordered_on": "2026-10-25",
+   "promised_last_day": "2026-11-08",
+   "allowed_last_day": "2026-11-24",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T1557",
+   "received_on": "2026-10-29",
+   "channel": "chat",
+   "ordered_on": "2026-10-28",
+   "promised_last_day": "2026-11-27",
+   "allowed_last_day": "2026-11-11",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1567",
+   "received_on": "2026-10-29",
+   "channel": "email",
+   "ordered_on": "2026-10-21",
+   "promised_last_day": "2026-11-04",
+   "allowed_last_day": "2026-11-20",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T1586",
+   "received_on": "2026-10-29",
+   "channel": "email",
+   "ordered_on": "2026-10-05",
+   "promised_last_day": "2026-12-04",
+   "allowed_last_day": "2026-11-04",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1600",
+   "received_on": "2026-10-30",
+   "channel": "chat",
+   "ordered_on": "2026-10-28",
+   "promised_last_day": "2026-11-27",
+   "allowed_last_day": "2026-11-11",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1610",
+   "received_on": "2026-10-30",
+   "channel": "chat",
+   "ordered_on": "2026-10-30",
+   "promised_last_day": "2026-11-29",
+   "allowed_last_day": "2026-11-13",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1637",
+   "received_on": "2026-10-30",
+   "channel": "chat",
+   "ordered_on": "2026-10-30",
+   "promised_last_day": "2026-11-29",
+   "allowed_last_day": "2026-11-13",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1664",
+   "received_on": "2026-10-31",
+   "channel": "email",
+   "ordered_on": "2026-10-21",
+   "promised_last_day": "2026-12-20",
+   "allowed_last_day": "2026-11-20",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1679",
+   "received_on": "2026-11-01",
+   "channel": "chat",
+   "ordered_on": "2026-10-27",
+   "promised_last_day": "2026-11-26",
+   "allowed_last_day": "2026-11-10",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1729",
+   "received_on": "2026-11-02",
+   "channel": "chat",
+   "ordered_on": "2026-10-29",
+   "promised_last_day": "2026-11-28",
+   "allowed_last_day": "2026-11-12",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1736",
+   "received_on": "2026-11-02",
+   "channel": "email",
+   "ordered_on": "2026-10-23",
+   "promised_last_day": "2026-12-22",
+   "allowed_last_day": "2026-11-22",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1737",
+   "received_on": "2026-11-02",
+   "channel": "chat",
+   "ordered_on": "2026-10-30",
+   "promised_last_day": "2026-11-29",
+   "allowed_last_day": "2026-11-13",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1765",
+   "received_on": "2026-11-03",
+   "channel": "chat",
+   "ordered_on": "2026-11-03",
+   "promised_last_day": "2026-12-03",
+   "allowed_last_day": "2026-11-17",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1767",
+   "received_on": "2026-11-03",
+   "channel": "chat",
+   "ordered_on": "2026-10-29",
+   "promised_last_day": "2026-11-28",
+   "allowed_last_day": "2026-11-12",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1784",
+   "received_on": "2026-11-03",
+   "channel": "chat",
+   "ordered_on": "2026-10-23",
+   "promised_last_day": "2026-11-29",
+   "allowed_last_day": "2026-11-22",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1793",
+   "received_on": "2026-11-03",
+   "channel": "chat",
+   "ordered_on": "2026-11-03",
+   "promised_last_day": "2026-12-03",
+   "allowed_last_day": "2026-11-17",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1794",
+   "received_on": "2026-11-03",
+   "channel": "chat",
+   "ordered_on": "2026-11-01",
+   "promised_last_day": "2026-12-01",
+   "allowed_last_day": "2026-11-15",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1835",
+   "received_on": "2026-11-04",
+   "channel": "chat",
+   "ordered_on": "2026-11-01",
+   "promised_last_day": "2026-12-01",
+   "allowed_last_day": "2026-11-15",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1839",
+   "received_on": "2026-11-04",
+   "channel": "chat",
+   "ordered_on": "2026-11-04",
+   "promised_last_day": "2026-12-04",
+   "allowed_last_day": "2026-11-18",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1890",
+   "received_on": "2026-11-05",
+   "channel": "chat",
+   "ordered_on": "2026-11-02",
+   "promised_last_day": "2026-12-02",
+   "allowed_last_day": "2026-11-16",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1898",
+   "received_on": "2026-11-06",
+   "channel": "chat",
+   "ordered_on": "2026-11-06",
+   "promised_last_day": "2026-12-06",
+   "allowed_last_day": "2026-11-20",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1900",
+   "received_on": "2026-11-06",
+   "channel": "chat",
+   "ordered_on": "2026-10-30",
+   "promised_last_day": "2026-11-29",
+   "allowed_last_day": "2026-11-13",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1915",
+   "received_on": "2026-11-06",
+   "channel": "chat",
+   "ordered_on": "2026-11-04",
+   "promised_last_day": "2026-12-04",
+   "allowed_last_day": "2026-11-18",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1932",
+   "received_on": "2026-11-06",
+   "channel": "chat",
+   "ordered_on": "2026-11-04",
+   "promised_last_day": "2026-12-04",
+   "allowed_last_day": "2026-11-18",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1936",
+   "received_on": "2026-11-06",
+   "channel": "chat",
+   "ordered_on": "2026-11-05",
+   "promised_last_day": "2026-12-05",
+   "allowed_last_day": "2026-11-19",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1946",
+   "received_on": "2026-11-07",
+   "channel": "chat",
+   "ordered_on": "2026-11-04",
+   "promised_last_day": "2026-12-04",
+   "allowed_last_day": "2026-11-18",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1964",
+   "received_on": "2026-11-07",
+   "channel": "chat",
+   "ordered_on": "2026-11-07",
+   "promised_last_day": "2026-12-07",
+   "allowed_last_day": "2026-11-21",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1965",
+   "received_on": "2026-11-07",
+   "channel": "chat",
+   "ordered_on": "2026-11-07",
+   "promised_last_day": "2026-12-07",
+   "allowed_last_day": "2026-11-21",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1968",
+   "received_on": "2026-11-07",
+   "channel": "chat",
+   "ordered_on": "2026-11-05",
+   "promised_last_day": "2026-12-05",
+   "allowed_last_day": "2026-11-19",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1972",
+   "received_on": "2026-11-07",
+   "channel": "chat",
+   "ordered_on": "2026-11-06",
+   "promised_last_day": "2026-12-06",
+   "allowed_last_day": "2026-11-20",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T1990",
+   "received_on": "2026-11-08",
+   "channel": "chat",
+   "ordered_on": "2026-11-04",
+   "promised_last_day": "2026-12-04",
+   "allowed_last_day": "2026-11-18",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T2007",
+   "received_on": "2026-11-08",
+   "channel": "chat",
+   "ordered_on": "2026-11-06",
+   "promised_last_day": "2026-12-06",
+   "allowed_last_day": "2026-11-20",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T2038",
+   "received_on": "2026-11-09",
+   "channel": "email",
+   "ordered_on": "2026-10-17",
+   "promised_last_day": "2026-12-16",
+   "allowed_last_day": "2026-11-16",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T2045",
+   "received_on": "2026-11-09",
+   "channel": "email",
+   "ordered_on": "2026-10-13",
+   "promised_last_day": "2026-10-27",
+   "allowed_last_day": "2026-11-12",
+   "result": "too short"
+  },
+  {
+   "ticket_id": "T2223",
+   "received_on": "2026-11-13",
+   "channel": "email",
+   "ordered_on": "2026-10-18",
+   "promised_last_day": "2026-11-24",
+   "allowed_last_day": "2026-11-17",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T2345",
+   "received_on": "2026-11-17",
+   "channel": "email",
+   "ordered_on": "2026-11-12",
+   "promised_last_day": "2027-01-16",
+   "allowed_last_day": "2027-01-11",
+   "result": "too long"
+  },
+  {
+   "ticket_id": "T2487",
+   "received_on": "2026-11-20",
+   "channel": "email",
+   "ordered_on": "2026-10-31",
+   "promised_last_day": "2026-11-12",
+   "allowed_last_day": "2026-11-14",
+   "result": "too short"
+  }
+ ],
+ "needs_reading": [
+  "T0001",
+  "T0022",
+  "T0061",
+  "T0062",
+  "T0070",
+  "T0071",
+  "T0093",
+  "T0095",
+  "T0139",
+  "T0156",
+  "T0196",
+  "T0197",
+  "T0202",
+  "T0204",
+  "T0210",
+  "T0234",
+  "T0242",
+  "T0269",
+  "T0303",
+  "T0308",
+  "T0319",
+  "T0330",
+  "T0337",
+  "T0347",
+  "T0355",
+  "T0357",
+  "T0364",
+  "T0370",
+  "T0408",
+  "T0422",
+  "T0456",
+  "T0524",
+  "T0528",
+  "T0530",
+  "T0531",
+  "T0553",
+  "T0555",
+  "T0590",
+  "T0596",
+  "T0597",
+  "T0605",
+  "T0611",
+  "T0620",
+  "T0636",
+  "T0637",
+  "T0679",
+  "T0705",
+  "T0706",
+  "T0739",
+  "T0741",
+  "T0775",
+  "T0799",
+  "T0816",
+  "T0818",
+  "T0823",
+  "T0825",
+  "T0847",
+  "T0851",
+  "T0865",
+  "T0929",
+  "T0976",
+  "T0982",
+  "T0983",
+  "T0984",
+  "T0994",
+  "T1007",
+  "T1054",
+  "T1119",
+  "T1137",
+  "T1144",
+  "T1171",
+  "T1203",
+  "T1214",
+  "T1215",
+  "T1226",
+  "T1235",
+  "T1261",
+  "T1266",
+  "T1282",
+  "T1290",
+  "T1293",
+  "T1328",
+  "T1355",
+  "T1359",
+  "T1360",
+  "T1381",
+  "T1426",
+  "T1434",
+  "T1439",
+  "T1454",
+  "T1469",
+  "T1519",
+  "T1527",
+  "T1540",
+  "T1549",
+  "T1553",
+  "T1585",
+  "T1588",
+  "T1591",
+  "T1596",
+  "T1680",
+  "T1697",
+  "T1722",
+  "T1728",
+  "T1731",
+  "T1740",
+  "T1742",
+  "T1771",
+  "T1774",
+  "T1777",
+  "T1790",
+  "T1805",
+  "T1807",
+  "T1833",
+  "T1841",
+  "T1881",
+  "T1976",
+  "T1978",
+  "T1992",
+  "T2012",
+  "T2015",
+  "T2017",
+  "T2027",
+  "T2042",
+  "T2047",
+  "T2066",
+  "T2079",
+  "T2108",
+  "T2124",
+  "T2159",
+  "T2165",
+  "T2172",
+  "T2182",
+  "T2188",
+  "T2231",
+  "T2264",
+  "T2270",
+  "T2299",
+  "T2301",
+  "T2320",
+  "T2350",
+  "T2354",
+  "T2355",
+  "T2403",
+  "T2423",
+  "T2450",
+  "T2480",
+  "T2513",
+  "T2546"
+ ],
+ "overrides_logged": [
+  [
+   1,
+   "T0027",
+   "product"
+  ],
+  [
+   1,
+   "T0030",
+   "faulty"
+  ],
+  [
+   1,
+   "T0031",
+   "delivery"
+  ],
+  [
+   2,
+   "T0071",
+   "return"
+  ],
+  [
+   2,
+   "T0073",
+   "product"
+  ],
+  [
+   3,
+   "T0011",
+   "return"
+  ],
+  [
+   3,
+   "T0084",
+   "product"
+  ],
+  [
+   3,
+   "T0093",
+   "return"
+  ],
+  [
+   3,
+   "T0125",
+   "return"
+  ],
+  [
+   6,
+   "T0209",
+   "delivery"
+  ],
+  [
+   6,
+   "T0218",
+   "delivery"
+  ],
+  [
+   6,
+   "T0236",
+   "delivery"
+  ],
+  [
+   6,
+   "T0239",
+   "return"
+  ],
+  [
+   6,
+   "T0255",
+   "return"
+  ],
+  [
+   7,
+   "T0287",
+   "product"
+  ],
+  [
+   8,
+   "T0307",
+   "delivery"
+  ],
+  [
+   8,
+   "T0321",
+   "return"
+  ],
+  [
+   9,
+   "T0343",
+   "product"
+  ],
+  [
+   9,
+   "T0360",
+   "delivery"
+  ],
+  [
+   9,
+   "T0363",
+   "return"
+  ],
+  [
+   9,
+   "T0373",
+   "return"
+  ],
+  [
+   10,
+   "T0408",
+   "return"
+  ],
+  [
+   10,
+   "T0417",
+   "delivery"
+  ],
+  [
+   11,
+   "T0479",
+   "order_change"
+  ],
+  [
+   12,
+   "T0484",
+   "delivery"
+  ],
+  [
+   12,
+   "T0513",
+   "return"
+  ],
+  [
+   12,
+   "T0515",
+   "product"
+  ],
+  [
+   13,
+   "T0457",
+   "order_change"
+  ],
+  [
+   13,
+   "T0520",
+   "delivery"
+  ],
+  [
+   13,
+   "T0524",
+   "return"
+  ],
+  [
+   14,
+   "T0570",
+   "return"
+  ],
+  [
+   14,
+   "T0577",
+   "delivery"
+  ],
+  [
+   15,
+   "T0574",
+   "product"
+  ],
+  [
+   15,
+   "T0591",
+   "delivery"
+  ],
+  [
+   15,
+   "T0596",
+   "return"
+  ],
+  [
+   15,
+   "T0597",
+   "faulty"
+  ],
+  [
+   15,
+   "T0599",
+   "delivery"
+  ],
+  [
+   15,
+   "T0607",
+   "faulty"
+  ],
+  [
+   15,
+   "T0618",
+   "return"
+  ],
+  [
+   15,
+   "T0620",
+   "return"
+  ],
+  [
+   15,
+   "T0660",
+   "delivery"
+  ],
+  [
+   15,
+   "T0679",
+   "return"
+  ],
+  [
+   15,
+   "T0687",
+   "return"
+  ],
+  [
+   16,
+   "T0723",
+   "faulty"
+  ],
+  [
+   16,
+   "T0751",
+   "product"
+  ],
+  [
+   17,
+   "T0786",
+   "delivery"
+  ],
+  [
+   17,
+   "T0794",
+   "return"
+  ],
+  [
+   17,
+   "T0798",
+   "return"
+  ],
+  [
+   18,
+   "T0848",
+   "order_change"
+  ],
+  [
+   18,
+   "T0854",
+   "return"
+  ],
+  [
+   18,
+   "T0858",
+   "delivery"
+  ],
+  [
+   18,
+   "T0880",
+   "faulty"
+  ],
+  [
+   18,
+   "T0895",
+   "return"
+  ],
+  [
+   18,
+   "T0896",
+   "delivery"
+  ],
+  [
+   19,
+   "T0783",
+   "delivery"
+  ],
+  [
+   19,
+   "T0813",
+   "product"
+  ],
+  [
+   19,
+   "T0846",
+   "return"
+  ],
+  [
+   19,
+   "T0847",
+   "return"
+  ],
+  [
+   19,
+   "T0869",
+   "order_change"
+  ],
+  [
+   19,
+   "T0929",
+   "return"
+  ],
+  [
+   19,
+   "T0942",
+   "return"
+  ],
+  [
+   19,
+   "T0973",
+   "product"
+  ],
+  [
+   20,
+   "T0912",
+   "return"
+  ],
+  [
+   20,
+   "T0946",
+   "faulty"
+  ],
+  [
+   20,
+   "T1025",
+   "return"
+  ],
+  [
+   21,
+   "T1040",
+   "delivery"
+  ],
+  [
+   22,
+   "T1006",
+   "order_change"
+  ],
+  [
+   22,
+   "T1120",
+   "return"
+  ],
+  [
+   22,
+   "T1165",
+   "delivery"
+  ],
+  [
+   23,
+   "T1068",
+   "delivery"
+  ],
+  [
+   23,
+   "T1170",
+   "return"
+  ],
+  [
+   23,
+   "T1175",
+   "product"
+  ],
+  [
+   23,
+   "T1185",
+   "return"
+  ],
+  [
+   23,
+   "T1214",
+   "return"
+  ],
+  [
+   24,
+   "T1230",
+   "delivery"
+  ],
+  [
+   24,
+   "T1259",
+   "delivery"
+  ],
+  [
+   25,
+   "T1245",
+   "return"
+  ],
+  [
+   25,
+   "T1268",
+   "faulty"
+  ],
+  [
+   25,
+   "T1279",
+   "return"
+  ],
+  [
+   26,
+   "T1254",
+   "delivery"
+  ],
+  [
+   26,
+   "T1306",
+   "return"
+  ],
+  [
+   26,
+   "T1321",
+   "product"
+  ],
+  [
+   26,
+   "T1335",
+   "delivery"
+  ],
+  [
+   27,
+   "T1342",
+   "return"
+  ],
+  [
+   27,
+   "T1374",
+   "order_change"
+  ],
+  [
+   29,
+   "T1359",
+   "return"
+  ],
+  [
+   29,
+   "T1404",
+   "product"
+  ],
+  [
+   29,
+   "T1426",
+   "return"
+  ],
+  [
+   29,
+   "T1429",
+   "delivery"
+  ],
+  [
+   30,
+   "T1486",
+   "product"
+  ],
+  [
+   30,
+   "T1506",
+   "return"
+  ],
+  [
+   31,
+   "T1469",
+   "return"
+  ],
+  [
+   31,
+   "T1476",
+   "product"
+  ],
+  [
+   31,
+   "T1493",
+   "product"
+  ],
+  [
+   31,
+   "T1516",
+   "order_change"
+  ],
+  [
+   31,
+   "T1519",
+   "return"
+  ],
+  [
+   31,
+   "T1520",
+   "return"
+  ],
+  [
+   31,
+   "T1522",
+   "return"
+  ],
+  [
+   32,
+   "T1557",
+   "return"
+  ],
+  [
+   33,
+   "T1534",
+   "return"
+  ],
+  [
+   33,
+   "T1600",
+   "return"
+  ],
+  [
+   34,
+   "T1592",
+   "order_change"
+  ],
+  [
+   34,
+   "T1644",
+   "delivery"
+  ],
+  [
+   34,
+   "T1669",
+   "delivery"
+  ],
+  [
+   35,
+   "T1649",
+   "product"
+  ],
+  [
+   35,
+   "T1666",
+   "delivery"
+  ],
+  [
+   35,
+   "T1691",
+   "delivery"
+  ],
+  [
+   36,
+   "T1679",
+   "return"
+  ],
+  [
+   36,
+   "T1705",
+   "delivery"
+  ],
+  [
+   36,
+   "T1710",
+   "delivery"
+  ],
+  [
+   36,
+   "T1737",
+   "return"
+  ],
+  [
+   36,
+   "T1750",
+   "return"
+  ],
+  [
+   36,
+   "T1753",
+   "return"
+  ],
+  [
+   37,
+   "T1700",
+   "order_change"
+  ],
+  [
+   37,
+   "T1767",
+   "return"
+  ],
+  [
+   37,
+   "T1793",
+   "return"
+  ],
+  [
+   37,
+   "T1794",
+   "return"
+  ],
+  [
+   37,
+   "T1807",
+   "return"
+  ],
+  [
+   38,
+   "T1742",
+   "return"
+  ],
+  [
+   38,
+   "T1765",
+   "return"
+  ],
+  [
+   38,
+   "T1766",
+   "product"
+  ],
+  [
+   38,
+   "T1774",
+   "return"
+  ],
+  [
+   38,
+   "T1790",
+   "return"
+  ],
+  [
+   38,
+   "T1814",
+   "faulty"
+  ],
+  [
+   38,
+   "T1817",
+   "return"
+  ],
+  [
+   38,
+   "T1822",
+   "return"
+  ],
+  [
+   38,
+   "T1836",
+   "product"
+  ],
+  [
+   38,
+   "T1845",
+   "product"
+  ],
+  [
+   39,
+   "T1816",
+   "return"
+  ],
+  [
+   39,
+   "T1839",
+   "return"
+  ],
+  [
+   39,
+   "T1866",
+   "faulty"
+  ],
+  [
+   39,
+   "T1890",
+   "return"
+  ],
+  [
+   40,
+   "T1900",
+   "return"
+  ],
+  [
+   41,
+   "T1885",
+   "delivery"
+  ],
+  [
+   41,
+   "T1946",
+   "return"
+  ],
+  [
+   41,
+   "T1948",
+   "delivery"
+  ],
+  [
+   41,
+   "T1965",
+   "return"
+  ],
+  [
+   41,
+   "T1967",
+   "delivery"
+  ],
+  [
+   41,
+   "T1978",
+   "return"
+  ],
+  [
+   41,
+   "T1981",
+   "product"
+  ],
+  [
+   42,
+   "T1915",
+   "return"
+  ],
+  [
+   42,
+   "T1945",
+   "return"
+  ],
+  [
+   42,
+   "T1964",
+   "return"
+  ],
+  [
+   42,
+   "T1968",
+   "return"
+  ],
+  [
+   42,
+   "T1972",
+   "return"
+  ],
+  [
+   42,
+   "T1992",
+   "return"
+  ],
+  [
+   42,
+   "T2010",
+   "delivery"
+  ],
+  [
+   43,
+   "T2007",
+   "return"
+  ],
+  [
+   43,
+   "T2013",
+   "delivery"
+  ],
+  [
+   43,
+   "T2022",
+   "delivery"
+  ],
+  [
+   43,
+   "T2033",
+   "faulty"
+  ],
+  [
+   43,
+   "T2050",
+   "return"
+  ],
+  [
+   43,
+   "T2066",
+   "return"
+  ],
+  [
+   44,
+   "T2051",
+   "delivery"
+  ],
+  [
+   44,
+   "T2056",
+   "order_change"
+  ],
+  [
+   44,
+   "T2077",
+   "delivery"
+  ],
+  [
+   45,
+   "T2045",
+   "return"
+  ],
+  [
+   45,
+   "T2047",
+   "return"
+  ],
+  [
+   45,
+   "T2124",
+   "return"
+  ],
+  [
+   46,
+   "T2088",
+   "faulty"
+  ],
+  [
+   46,
+   "T2140",
+   "product"
+  ],
+  [
+   47,
+   "T2167",
+   "return"
+  ],
+  [
+   47,
+   "T2189",
+   "product"
+  ],
+  [
+   47,
+   "T2199",
+   "return"
+  ],
+  [
+   48,
+   "T2198",
+   "faulty"
+  ],
+  [
+   48,
+   "T2229",
+   "product"
+  ],
+  [
+   48,
+   "T2237",
+   "delivery"
+  ],
+  [
+   49,
+   "T2253",
+   "delivery"
+  ],
+  [
+   49,
+   "T2261",
+   "product"
+  ],
+  [
+   49,
+   "T2280",
+   "product"
+  ],
+  [
+   50,
+   "T2309",
+   "product"
+  ],
+  [
+   51,
+   "T2279",
+   "delivery"
+  ],
+  [
+   51,
+   "T2294",
+   "return"
+  ],
+  [
+   51,
+   "T2315",
+   "product"
+  ],
+  [
+   51,
+   "T2325",
+   "delivery"
+  ],
+  [
+   51,
+   "T2345",
+   "faulty"
+  ],
+  [
+   51,
+   "T2346",
+   "delivery"
+  ],
+  [
+   51,
+   "T2371",
+   "delivery"
+  ],
+  [
+   52,
+   "T2302",
+   "order_change"
+  ],
+  [
+   52,
+   "T2342",
+   "product"
+  ],
+  [
+   52,
+   "T2364",
+   "order_change"
+  ],
+  [
+   52,
+   "T2366",
+   "faulty"
+  ],
+  [
+   52,
+   "T2381",
+   "product"
+  ],
+  [
+   53,
+   "T2384",
+   "faulty"
+  ],
+  [
+   53,
+   "T2397",
+   "product"
+  ],
+  [
+   53,
+   "T2402",
+   "delivery"
+  ],
+  [
+   53,
+   "T2434",
+   "delivery"
+  ],
+  [
+   53,
+   "T2448",
+   "delivery"
+  ],
+  [
+   54,
+   "T2410",
+   "delivery"
+  ],
+  [
+   54,
+   "T2446",
+   "return"
+  ],
+  [
+   54,
+   "T2453",
+   "product"
+  ],
+  [
+   55,
+   "T2417",
+   "delivery"
+  ],
+  [
+   55,
+   "T2467",
+   "delivery"
+  ],
+  [
+   55,
+   "T2493",
+   "order_change"
+  ],
+  [
+   55,
+   "T2501",
+   "return"
+  ],
+  [
+   55,
+   "T2518",
+   "product"
+  ],
+  [
+   55,
+   "T2525",
+   "delivery"
+  ],
+  [
+   56,
+   "T2500",
+   "order_change"
+  ],
+  [
+   56,
+   "T2535",
+   "order_change"
+  ]
+ ],
+ "still_open": [
+  "T0058",
+  "T0365",
+  "T0386",
+  "T0588",
+  "T0610",
+  "T0623",
+  "T0639",
+  "T0730",
+  "T0767",
+  "T0918",
+  "T0962",
+  "T0971",
+  "T1512",
+  "T1524",
+  "T1567",
+  "T1586",
+  "T1610",
+  "T1637",
+  "T1664",
+  "T1729",
+  "T1736",
+  "T1784",
+  "T1835",
+  "T1898",
+  "T1932",
+  "T1936",
+  "T1990",
+  "T2038",
+  "T2223",
+  "T2487"
+ ]
+}
