@@ -58,7 +58,7 @@ You should get the same files that are already here. Only `shop.db` may differ i
 
 - I chose how often the assistant gave a wrong date and how often staff noticed. The results don't tell us how often either happens in a real shop or which alarm would suit one.
 - I chose the mistake and wrote a check specifically for it. That gives the date check an advantage here. It would miss a rude answer or a wrong fact about a product.
-- I wrote the date check for the sentences the script uses. Even so, it couldn't read 148 of the 1,367 wrong promises. It left those for a person to review. Real customers and assistants use a wider range of phrases, which could lead to more mistakes.
+- The date check was made for the sentences the script uses. Even so, it couldn't read 148 of the 1,367 wrong promises. It left those for a person to review. Real customers and assistants use a wider range of phrases, which could lead to more mistakes.
 - The date check works only if someone updates the policy list on the day the policy changes.
 
 ## Live page
