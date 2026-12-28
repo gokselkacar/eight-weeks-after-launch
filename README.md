@@ -8,6 +8,8 @@ A fictional shop cuts the time for returns from 30 days to 14 for new orders. Fo
 
 The shop, the customers, the staff and the policies are fictional. The support assistant is a script that picks sentences from a list. No AI model was tested.
 
+**My part.** I chose the design and asked for more pictures and less text. I approved the page before it went online. I direct the AI agents that wrote the script and the answer key, ran the tests and counted the results.
+
 ## What I found
 
 One alarm checked return dates against the shop's policy. In all 30 tests, at least one answer that set it off gave the old date. The other four alarms counted how often staff sent customers a corrected answer, which I call a rewrite. For the alarm that counted only rewrites of return answers, an old date appeared among the answers that set it off in 25 of 30 tests. The alarms that counted rewrites across all topics were slower or gave more false alarms.
@@ -56,8 +58,8 @@ You should get the same files that are already here. Only `shop.db` may differ i
 
 ## What it does not prove
 
-- I chose how often the assistant gave a wrong date and how often staff noticed. The results don't tell us how often either happens in a real shop or which alarm would suit one.
-- I chose the mistake and wrote a check specifically for it. That gives the date check an advantage here. It would miss a rude answer or a wrong fact about a product.
+- The script sets how often the assistant gives a wrong date and how often staff notice. The results don't tell us how often either happens in a real shop or which alarm would suit one.
+- The date check was written for exactly this mistake. That gives the date check an advantage here. It would miss a rude answer or a wrong fact about a product.
 - The date check was made for the sentences the script uses. Even so, it couldn't read 148 of the 1,367 wrong promises. It left those for a person to review. Real customers and assistants use a wider range of phrases, which could lead to more mistakes.
 - The date check works only if someone updates the policy list on the day the policy changes.
 

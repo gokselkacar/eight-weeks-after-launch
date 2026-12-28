@@ -28,7 +28,7 @@ The problem starts slowly because few customers have a new order on day one.
 - Some faulty items are filed under returns, where a different window applies.
 - I set the script so staff fix about half the wrong dates in the main 30 tests. After the policy changes, staff also "correct" a few right ones.
 
-The data does not label these cases for the checks. I chose the rates in `scenario.py` under `SETTINGS`. They do not come from a real shop.
+The data does not label these cases for the checks. The rates are in `scenario.py` under `SETTINGS`. They do not come from a real shop.
 
 ## Which seeds were used for what
 

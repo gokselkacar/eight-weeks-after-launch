@@ -15,7 +15,7 @@ HOLIDAY_DAYS = range(15, 22)       # week 3, 12 to 18 October: more tickets, sam
 CHANGE_DAY = 29                    # Monday 26 October: new orders get 14 days
 FIX_DAY = 43                       # Monday 9 November: the saved chat reply is corrected
 
-# Settings I chose. They describe a made-up shop, not a measured one.
+# Settings. They describe a made-up shop, not a measured one.
 SETTINGS = {
     "tickets_per_day": 42,
     "weekday_factor": [1.20, 1.10, 1.00, 1.00, 1.00, 0.75, 0.65],

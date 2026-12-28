@@ -35,10 +35,10 @@ When staff caught a quarter or half of the wrong dates, the date check's middle 
 
 ## Is the test fair?
 
-- **Settings.** I chose the settings for four alarms using seeds 1 to 10 before I ran the 30 reported tests. A review then pointed out that I had left out the strongest rival to the date check, the alarm for rewrites of return answers. I used seeds 1 to 10 to choose its setting too, but I had already seen the other alarms' results.
+- **Settings.** The settings for four alarms were chosen using seeds 1 to 10 before I ran the 30 reported tests. A review then pointed out that I had left out the strongest rival to the date check, the alarm for rewrites of return answers. I used seeds 1 to 10 to choose its setting too, but I had already seen the other alarms' results.
 - **Luck.** An alarm can ring in the right week for the wrong reason. The main count includes warnings even if no old date helped trigger them. That happened on the first warning in 6 of 30 tests for the date check, 6 of 30 for rewrites of return answers and 10 of 29 for rewrites in one day. In four of those six date check tests (seeds 116, 120, 123 and 128), the first warning came before anyone received an old date.
 
   I also counted tests in which an old date helped trigger a warning, even if it came later. The date check did this in all 30 tests and the alarm for rewrites of return answers in 25. For both alarms, the middle test had such a warning by day 4.
 - **Individual answers.** Across 30 tests, the date check accepted none of the 1,367 wrong promises as correct. It could not interpret 148 of them. Of the 959 answers that gave an old date, it flagged 821 and left 138 for a person to review. It also flagged 270 correct answers and 299 disputed ones.
 
-`python3 scoring/run_seeds.py --dev` repeats the ten tests where I chose the settings. It writes nothing.
+`python3 scoring/run_seeds.py --dev` repeats the ten tests used to choose the settings. It writes nothing.
